@@ -24,11 +24,21 @@ import subprocess
 from types import SimpleNamespace
 
 IS_WIN = sys.platform == "win32"
+IS_MAC = sys.platform == "darwin"
 
 if IS_WIN:
     import ctypes
     from ctypes import wintypes
     import tkinter as tk
+elif IS_MAC:
+    import signal
+    import plistlib
+    import objc  # noqa: F401  (PyObjC: pip install pyobjc-framework-Cocoa pyobjc-framework-Quartz)
+    import Quartz
+    from AppKit import (NSApplication, NSWindow, NSView, NSColor, NSScreen, NSEvent, NSMenu,
+                        NSMenuItem, NSGraphicsContext)
+    from Foundation import NSObject, NSTimer, NSRunLoop, NSRunLoopCommonModes, NSData, \
+        NSMakeRect, NSMakePoint
 else:
     import signal
     # Free window positioning only works on X11, so on Wayland run through XWayland.
@@ -44,10 +54,12 @@ W, H = 240, 200          # pet window size
 GROUND = H - 14          # y of the pet's feet inside its window
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 SCRIPT = os.path.abspath(__file__)
-FONT = "Arial" if IS_WIN else "Sans"
+FONT = "Arial" if IS_WIN else "Helvetica" if IS_MAC else "Sans"
 if IS_WIN:
     AUTOSTART = os.path.join(os.environ.get("APPDATA", ""), "Microsoft", "Windows",
                              "Start Menu", "Programs", "Startup", "Desktop Pet.lnk")
+elif IS_MAC:
+    AUTOSTART = os.path.expanduser("~/Library/LaunchAgents/com.desktop-pet.plist")
 else:
     AUTOSTART = os.path.expanduser("~/.config/autostart/desktop-pet.desktop")
 
@@ -144,6 +156,12 @@ ANIMALS = {
                 ear_in=PINK, ears="none", tail="none", whiskers=False, stripes=False, speed=0.55,
                 sounds=['*honk!*', 'Brrr... nice!', 'Waddle waddle', 'Fancy suit, huh?', 'Fish, please!', 'Ice to meet you!'],
                 pet_msg="*happy flipper flap*"),
+    "armadillo": dict(name="Pixel Armadillo", body=(0.80, 0.66, 0.58), belly=(0.92, 0.78, 0.72),
+                      dark=(0.66, 0.52, 0.46), ear_in=PINK, ears="none", tail="none",
+                      whiskers=False, stripes=False, speed=0.8,
+                      sounds=["*sniff sniff*", "I'm a little tank!", "Ready to roll!",
+                              "*snuffle*", "Bugs? Yum!", "Armor on!"],
+                      pet_msg="*happy snuffle*"),
     "ghost": dict(name="Pixel Ghost", body=(0.97, 0.96, 1.0), belly=(0.84, 0.82, 0.97),
                   dark=(0.42, 0.36, 0.66), ear_in=PINK, ears="none", tail="none",
                   whiskers=False, stripes=False,
@@ -502,6 +520,20 @@ WALKERS = {
                            "LLkwwwwwwwwwwwk..",
                            "...wwwwwwwwwww..."],
                    eye=(13, 2), blush=(12, 3))),
+    "armadillo": dict(
+        sprite=["......SSSSSSSS........",
+                "....SSsSsSsSsSSS......",
+                "...SSSsSsSsSsSSSS.....",
+                "..SSSSsSsSsSsSSSSS.ee.",
+                ".tSSSSsSsSsSsSSSSShhh.",
+                "tt.yyyyyyyyyyyyyyhhhhn",
+                "....LL.ll....LL.ll....",
+                "....LL.ll....LL.ll...."],
+        colors={"S": (0.80, 0.66, 0.58), "s": (0.64, 0.50, 0.44), "y": (0.94, 0.80, 0.74),
+                "h": (0.88, 0.74, 0.68), "e": (0.82, 0.60, 0.60), "L": (0.74, 0.60, 0.54),
+                "l": (0.74, 0.60, 0.54), "t": (0.74, 0.60, 0.54), "n": (0.45, 0.32, 0.30)},
+        eye=(19, 4), blush=(18, 5), gait="walk", trick="roll",
+        ball=dict(radius=6, states=("sleep", "held"))),   # also curls up for "roll"
 }
 GROUND_SPRITES += tuple(WALKERS)
 
@@ -634,6 +666,7 @@ class Pet:
         self.last_drag = None     # (x, y, time) of the previous drag event
         self.spawn_t = 0.0
         self.fly = 0.0            # flyers: 0 = perched, 1 = flying
+        self.roll = 0.0           # armadillo: how far the ball has rolled (for its stripes)
         self.hover = 0            # how high the sprite floats this frame (pixel pets)
         self.sprite_top = None    # window y of the top of the sprite (for the speech bubble)
         self.x = self.y = 0.0
@@ -748,7 +781,8 @@ class Pet:
     def do_trick(self, name):
         durs = {"jump": 0.75, "spin": 0.9, "happy": 2.0, "dance": 3.6, "boo": 1.8,
                 "fire": 1.4, "peek": 2.0, "flip": 0.7, "ink": 1.2, "colors": 2.6,
-                "spray": 1.6, "dook": 2.2, "clap": 1.8, "binky": 0.9, "slide": 1.6}
+                "spray": 1.6, "dook": 2.2, "clap": 1.8, "binky": 0.9, "slide": 1.6,
+                "roll": 2.6}
         self.set_state(name, durs[name])
         if name == "dance":
             self.say("♪ La la la ♪")
@@ -773,6 +807,8 @@ class Pet:
             self.squirt_ink()
         elif self.state == "colors":
             self.say(random.choice(["Ta-da! ✨", "Look, colours!", "Rainbow mode!"]))
+        elif self.state == "roll":
+            self.say("*curls up*", 0.8)
         elif self.state in ("spray", "dook", "clap", "binky", "slide"):
             self.say({"spray": "*PFFSHHH!*", "dook": "Dook dook dook!", "clap": "*clap clap clap*",
                       "binky": "*BINKY!*", "slide": "Wheeeee!"}[self.state], 1.6)
@@ -1016,6 +1052,16 @@ class Pet:
                 self.dir = -self.dir
             if p >= 1:
                 self.after_trick()
+        elif s == "roll":      # armadillo: curls into a ball and rolls along
+            if 0.15 < p < 0.85:
+                nx, ny = self.clamp(self.x + self.dir * 190 * dt, self.y)
+                if abs(nx - self.x) < 0.5:
+                    self.dir = -self.dir      # bonk! roll back the other way
+                self.x, self.y = nx, ny
+                self.roll += 190 * dt
+            if p >= 1:
+                self.say(random.choice(["Ta-da!", "Wheee, again!", "*pops out*"]), 1.4)
+                self.after_trick()
         elif s == "slide":     # penguin: belly slide!
             self.x, self.y = self.clamp(self.x + self.dir * 230 * dt * (1 - p * 0.6), self.y)
             if p >= 1:
@@ -1205,7 +1251,7 @@ class Pet:
         if self.state in ("boo", "flip", "ink") or (self.state == "peek"
                                                      and self.state_t < 1.4):
             return "surprised"
-        if self.state in ("colors", "dook", "clap", "binky", "slide", "spray"):
+        if self.state in ("colors", "dook", "clap", "binky", "slide", "spray", "roll"):
             return "happy"
         if self.state == "held":
             return "surprised"
@@ -1219,7 +1265,7 @@ class Pet:
         sw = {"koi": 50, "goldfish": 40, "orca": 46, "bluewhale": 58, "ghost": 26,
               "parrot": 24, "dragon": 44, "snail": 36, "turtle": 46, "shrimp": 40,
               "octopus": 30, "elephant": 52, "ferret": 46, "seal": 44, "rabbit": 36,
-              "penguin": 26}.get(self.animal, 36)
+              "penguin": 26, "armadillo": 44}.get(self.animal, 36)
         ellipse(ctx, cx, gy + 1, sw * sh, 5 * sh)
         fill(ctx, (0, 0, 0), (0.16 if self.state != "held" else 0.07)
              * (self.ghost_alpha() if self.animal == "ghost" else 1))
@@ -1243,7 +1289,8 @@ class Pet:
             if self.state == "eat":
                 self.draw_bowl(ctx, {"parrot": 46, "dragon": 70, "snail": 62, "turtle": 72,
                                      "octopus": 50, "elephant": 80, "ferret": 70, "seal": 66,
-                                     "rabbit": 58, "penguin": 42}[self.animal])
+                                     "rabbit": 58, "penguin": 42,
+                                     "armadillo": 70}[self.animal])
             if self.animal in WALKERS:
                 self.draw_walker(ctx)
             else:
@@ -1584,6 +1631,8 @@ class Pet:
         """Elephant / ferret / baby seal / rabbit / penguin. Called with the context
         already mirrored so the pet faces self.dir."""
         spec = WALKERS[self.animal]
+        if "ball" in spec and self.curled():
+            return self.draw_ball(ctx, spec)
         sprite, colors, P = spec["sprite"], spec["colors"], 5
         ec, er = spec["eye"]
         bx, by = spec["blush"]
@@ -1655,6 +1704,50 @@ class Pet:
             px(bx, by, PINK)
         if self.state == "eat" and math.sin(self.t * 14) > 0:
             px(bx + 2, by, eye)
+        ctx.restore()
+
+    def curled(self):
+        """Armadillo is rolled up: asleep, picked up, or in the middle of its roll trick."""
+        if self.state == "roll":
+            p = self.state_t / self.state_dur
+            return 0.1 < p < 0.92
+        return self.state in WALKERS[self.animal]["ball"]["states"]
+
+    def draw_ball(self, ctx, spec):
+        """Armadillo curled into a ball. Its bands slide past as it rolls."""
+        P, R = 5, spec["ball"]["radius"]
+        colors = spec["colors"]
+        light, band = colors["S"], colors["s"]
+        edge = shade(band, 0.85)
+        wobble = round(math.sin(self.t * 9)) if self.state == "held" else 0
+        self.hover = 0
+        top = -2 * R * P
+        self.sprite_top = GROUND - self.jump_y + top
+        shift = self.roll / P / 1.5            # rolling forward moves the stripes back
+
+        ctx.save()
+        ctx.set_antialias(cairo.ANTIALIAS_NONE)
+        for i in range(2 * R):
+            for j in range(2 * R):
+                x, y = i - R + 0.5, j - R + 0.5
+                d = math.hypot(x, y)
+                if d > R:
+                    continue
+                if d > R - 1:
+                    col = edge
+                else:
+                    # curved bands: stripes that bow around the ball, scrolling as it rolls
+                    u = x + y * y * 0.12 - shift
+                    col = band if int(math.floor(u / 1.5)) % 2 == 0 else light
+                    if x < -R * 0.3 and y < -R * 0.3 and d < R - 2:
+                        col = shade(col, 1.12)       # shine
+                ctx.rectangle((i - R + wobble) * P, top + j * P, P, P)
+                ctx.set_source_rgb(*[min(1.0, c) for c in col])
+                ctx.fill()
+        if self.state == "sleep":               # the tip of its nose peeks out
+            ctx.rectangle((R - 1 + wobble) * P, top + (2 * R - 3) * P, P, P)
+            ctx.set_source_rgb(*colors["n"])
+            ctx.fill()
         ctx.restore()
 
     def draw_turtle(self, ctx):
@@ -2333,7 +2426,7 @@ class App:
 
 
 # =========================================================================== Linux (GTK)
-if not IS_WIN:
+if not IS_WIN and not IS_MAC:
     def pointer_pos():
         seat = Gdk.Display.get_default().get_default_seat()
         _, x, y = seat.get_pointer().get_position()
@@ -2762,6 +2855,331 @@ if IS_WIN:
         except Exception as e:     # never stop the pet from starting over a shortcut
             print(f"Desktop Pet: couldn't create shortcuts ({e})", file=sys.stderr)
 
+# =========================================================================== macOS (Cocoa)
+# macOS measures the screen from the BOTTOM-left corner with y going up; the pet code
+# uses the top-left corner with y going down. _flip() converts between the two.
+if IS_MAC:
+    NSApp = NSApplication.sharedApplication()
+    NSApp.setActivationPolicy_(1)      # "accessory": no Dock icon, like no taskbar entry
+
+    def _main_height():
+        return NSScreen.screens()[0].frame().size.height
+
+    def _flip(y, h=0):
+        return _main_height() - y - h
+
+    def pointer_pos():
+        p = NSEvent.mouseLocation()
+        return p.x, _flip(p.y)
+
+    def monitor_areas():
+        areas = []
+        for scr in NSScreen.screens():
+            v = scr.visibleFrame()     # without the menu bar and the Dock
+            areas.append(SimpleNamespace(x=v.origin.x, y=_flip(v.origin.y, v.size.height),
+                                         width=v.size.width, height=v.size.height))
+        return areas
+
+    def set_autostart(on):
+        if on:
+            os.makedirs(os.path.dirname(AUTOSTART), exist_ok=True)
+            with open(AUTOSTART, "wb") as f:
+                plistlib.dump({"Label": "com.desktop-pet",
+                               "ProgramArguments": [sys.executable, SCRIPT],
+                               "RunAtLoad": True}, f)
+        elif os.path.exists(AUTOSTART):
+            os.remove(AUTOSTART)
+
+    class _Caller(NSObject):
+        """Lets an NSTimer / NSMenuItem call a Python function."""
+
+        def fire_(self, _sender):
+            self.fn()
+
+    def _caller(fn):
+        c = _Caller.alloc().init()
+        c.fn = fn
+        return c
+
+    class _PetView(NSView):
+        def isOpaque(self):
+            return False
+
+        def acceptsFirstMouse_(self, _event):
+            return True                # react to the first click without focusing first
+
+        def drawRect_(self, _rect):
+            img = self.owner.image
+            if img is None:
+                return
+            gc = NSGraphicsContext.currentContext()
+            ctx = gc.CGContext() if hasattr(gc, "CGContext") else gc.graphicsPort()
+            Quartz.CGContextClearRect(ctx, self.bounds())
+            Quartz.CGContextSetInterpolationQuality(ctx, Quartz.kCGInterpolationNone)
+            Quartz.CGContextDrawImage(ctx, self.bounds(), img)
+
+        def mouseDown_(self, event):
+            ctrl = event.modifierFlags() & (1 << 18)     # control-click = right-click
+            self.owner.press(3 if ctrl else 1)
+
+        def rightMouseDown_(self, _event):
+            self.owner.press(3)
+
+        def mouseDragged_(self, _event):
+            self.owner.pet.on_motion(*pointer_pos())
+
+        def mouseUp_(self, _event):
+            self.owner.release(1)
+
+        def rightMouseUp_(self, _event):
+            self.owner.release(3)
+
+    class PetWindow:
+        """A borderless, transparent, always-on-top NSWindow drawn with cairo."""
+
+        def __init__(self, pet):
+            self.pet = pet
+            self.pos = (int(pet.x), int(pet.y))
+            self.visible = True
+            self.pressed = False
+            self.hovering = False
+            self.clickable = None
+            self.last_mouse = None
+            self.image = None
+
+            win = NSWindow.alloc().initWithContentRect_styleMask_backing_defer_(
+                NSMakeRect(self.pos[0], _flip(self.pos[1], H), W, H), 0, 2, False)
+            win.setOpaque_(False)
+            win.setBackgroundColor_(NSColor.clearColor())
+            win.setHasShadow_(False)
+            win.setLevel_(3)                         # floating, above normal windows
+            # every Space, stays put when switching Spaces, not in Cmd-Tab / Mission Control
+            win.setCollectionBehavior_((1 << 0) | (1 << 4) | (1 << 6) | (1 << 8))
+            win.setReleasedWhenClosed_(False)
+            view = _PetView.alloc().initWithFrame_(NSMakeRect(0, 0, W, H))
+            view.owner = self
+            win.setContentView_(view)
+            self.win, self.view = win, view
+
+            # Retina: draw at the screen's real resolution so text stays crisp
+            self.scale = max(1, int(round(win.backingScaleFactor())))
+            self.surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, W * self.scale, H * self.scale)
+            self.colorspace = Quartz.CGColorSpaceCreateDeviceRGB()
+            self.redraw()
+            win.orderFrontRegardless()
+
+        # -- input
+        def press(self, button):
+            self.pressed = button == 1
+            self.pet.on_press(*pointer_pos(), button)
+
+        def release(self, button):
+            self.pressed = False
+            self.pet.on_release(button)
+
+        def _over_pet(self, lx, ly):
+            """Is the window point (lx, ly) on (or right next to) a drawn pixel?"""
+            data, stride, s = self.data, self.surface.get_stride(), self.scale
+            if data is None:
+                return False
+            for dx in (-8, 0, 8):
+                for dy in (-8, 0, 8):
+                    x, y = int((lx + dx) * s), int((ly + dy) * s)
+                    if 0 <= x < W * s and 0 <= y < H * s and data[y * stride + x * 4 + 3] > 20:
+                        return True
+            return False
+
+        def poll_mouse(self, mx, my):
+            """Called every frame: click-through everywhere except on the pet itself,
+            and rubbing the mouse over the pet counts as petting."""
+            lx, ly = mx - self.pos[0], my - self.pos[1]
+            over = self.pressed or (0 <= lx < W and 0 <= ly < H and self._over_pet(lx, ly))
+            if over != self.clickable:
+                self.clickable = over
+                self.win.setIgnoresMouseEvents_(not over)
+            if self.pressed:
+                return
+            if over and (mx, my) != self.last_mouse:
+                self.pet.on_motion(mx, my)
+            elif not over and self.hovering:
+                self.pet.on_leave()
+            self.hovering = over
+            self.last_mouse = (mx, my)
+
+        # -- drawing
+        def redraw(self):
+            if not self.visible:
+                return
+            ctx = cairo.Context(self.surface)
+            ctx.scale(self.scale, self.scale)
+            self.pet.render(ctx)
+            del ctx
+            self.surface.flush()
+            self.data = bytes(self.surface.get_data())
+            w, h = W * self.scale, H * self.scale
+            provider = Quartz.CGDataProviderCreateWithCFData(
+                NSData.dataWithBytes_length_(self.data, len(self.data)))
+            # cairo ARGB32 = premultiplied BGRA in memory on little-endian Macs
+            self.image = Quartz.CGImageCreate(
+                w, h, 8, 32, self.surface.get_stride(), self.colorspace,
+                Quartz.kCGBitmapByteOrder32Little | Quartz.kCGImageAlphaPremultipliedFirst,
+                provider, None, False, Quartz.kCGRenderingIntentDefault)
+            self.view.setNeedsDisplay_(True)
+
+        def move(self, x, y):
+            pos = (int(x), int(y))
+            if pos != self.pos:
+                self.pos = pos
+                self.win.setFrameOrigin_(NSMakePoint(pos[0], _flip(pos[1], H)))
+
+        def show(self):
+            self.visible = True
+            self.redraw()
+            self.win.orderFrontRegardless()
+
+        def hide(self):
+            self.visible = False
+            self.win.orderOut_(None)
+
+        def raise_(self):
+            if self.visible:
+                self.win.orderFrontRegardless()
+
+        def destroy(self):
+            self.visible = False
+            self.win.orderOut_(None)
+            self.win.close()
+
+    class UI:
+        def __init__(self, app):
+            self.app = app
+            self._open = False
+            self._keep = []          # keeps timer / menu targets alive
+            self._timer(1 / 30, self._frame, repeat=True)
+            self._timer(2.0, app.keep_on_top, repeat=True)
+
+        def _timer(self, secs, fn, repeat=False):
+            target = _caller(fn)
+            t = NSTimer.timerWithTimeInterval_target_selector_userInfo_repeats_(
+                secs, target, "fire:", None, repeat)
+            # "common modes" = keeps animating while a menu is open
+            NSRunLoop.currentRunLoop().addTimer_forMode_(t, NSRunLoopCommonModes)
+            self._keep.append(target)
+            return target
+
+        def _frame(self):
+            self.app.frame()
+            if not self.app.hidden:
+                mx, my = pointer_pos()
+                for p in self.app.pets:
+                    p.win.poll_mouse(mx, my)
+
+        def run(self):
+            signal.signal(signal.SIGINT, lambda *_: self.quit())   # Ctrl+C in Terminal
+            NSApp.run()
+
+        def quit(self):
+            NSApp.terminate_(None)
+
+        def later(self, secs, fn):
+            holder = []
+
+            def once():
+                fn()
+                if holder and holder[0] in self._keep:
+                    self._keep.remove(holder[0])
+            holder.append(self._timer(secs, once))
+
+        def menu_open(self):
+            return self._open
+
+        def _build(self, spec, keep):
+            m = NSMenu.alloc().init()
+            m.setAutoenablesItems_(False)
+            for e in spec:
+                if e[0] == "sep":
+                    m.addItem_(NSMenuItem.separatorItem())
+                    continue
+                if e[0] == "check":
+                    title, cb = e[1], (lambda v=not e[2], f=e[3]: f(v))
+                else:
+                    title = f"{e[1]}  {e[2]}" if e[1] else e[2]
+                    cb = e[3] if e[0] == "item" else None
+                item = NSMenuItem.alloc().initWithTitle_action_keyEquivalent_(title, None, "")
+                if e[0] == "sub":
+                    m.addItem_(item)
+                    m.setSubmenu_forItem_(self._build(e[3], keep), item)
+                    continue
+                if e[0] == "check":
+                    item.setState_(1 if e[2] else 0)
+                if cb:
+                    target = _caller(cb)
+                    keep.append(target)
+                    item.setTarget_(target)
+                    item.setAction_("fire:")
+                item.setEnabled_(e[0] == "check" or bool(e[4]))
+                m.addItem_(item)
+            return m
+
+        def popup_menu(self, spec, xr, yr, native):
+            keep = []
+            menu = self._build(spec, keep)
+            NSApp.activateIgnoringOtherApps_(True)
+            self._open = True
+            try:      # blocks until the menu closes (timers keep running meanwhile)
+                menu.popUpMenuPositioningItem_atLocation_inView_(
+                    None, NSMakePoint(xr, _flip(yr)), None)
+            finally:
+                self._open = False
+
+    MAC_APP = os.path.expanduser("~/Applications/Desktop Pet.app")
+    INSTALLED_MARK = os.path.join(APP_DIR, ".installed")
+
+    def install_mac(quiet=False):
+        """Makes ~/Applications/Desktop Pet.app (with the crab icon) so the pet can be
+        started from Launchpad, Spotlight or the Finder like any other app."""
+        import shutil
+        import tempfile
+        contents = os.path.join(MAC_APP, "Contents")
+        for d in ("MacOS", "Resources"):
+            os.makedirs(os.path.join(contents, d), exist_ok=True)
+        make_icon(os.path.join(APP_DIR, "icon.png"))
+        tmp = tempfile.mkdtemp()
+        try:
+            iconset = os.path.join(tmp, "icon.iconset")
+            os.makedirs(iconset)
+            for size in (16, 32, 128, 256, 512):
+                render_icon(size).write_to_png(os.path.join(iconset, f"icon_{size}x{size}.png"))
+                render_icon(size * 2).write_to_png(
+                    os.path.join(iconset, f"icon_{size}x{size}@2x.png"))
+            subprocess.run(["iconutil", "-c", "icns", iconset, "-o",
+                            os.path.join(contents, "Resources", "icon.icns")], check=True)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        launcher = os.path.join(contents, "MacOS", "desktop-pet")
+        with open(launcher, "w") as f:   # the Python that has pycairo + PyObjC installed
+            f.write(f'#!/bin/sh\nexec "{sys.executable}" "{SCRIPT}" "$@"\n')
+        os.chmod(launcher, 0o755)
+        with open(os.path.join(contents, "Info.plist"), "wb") as f:
+            plistlib.dump({"CFBundleName": "Desktop Pet", "CFBundleDisplayName": "Desktop Pet",
+                           "CFBundleIdentifier": "com.desktop-pet",
+                           "CFBundleExecutable": "desktop-pet", "CFBundleIconFile": "icon",
+                           "CFBundlePackageType": "APPL", "CFBundleVersion": "1.0",
+                           "LSUIElement": True}, f)
+        subprocess.run(["touch", MAC_APP])           # make Finder notice the new icon
+        with open(INSTALLED_MARK, "w") as f:
+            f.write(SCRIPT + "\n")
+        if not quiet:
+            print(f"Installed! Open 'Desktop Pet' from Launchpad or Spotlight ({MAC_APP}).")
+
+    def first_run_setup():
+        """Like install.sh on Linux: the first run adds a clickable app with the crab icon."""
+        try:
+            if not os.path.exists(INSTALLED_MARK):
+                install_mac(quiet=True)
+        except Exception as e:     # never stop the pet from starting over the app icon
+            print(f"Desktop Pet: couldn't create the app ({e})", file=sys.stderr)
+
 
 # --------------------------------------------------------------------------- entry point
 def render_icon(size=256):
@@ -2784,17 +3202,18 @@ def main():
     ap.add_argument("--animal", default="crab", choices=["random"] + list(ANIMALS))
     ap.add_argument("--count", type=int, default=1, help="how many pets to start with")
     ap.add_argument("--make-icon", metavar="PNG", help="render the app icon and exit")
-    if IS_WIN:
+    if IS_WIN or IS_MAC:
         ap.add_argument("--install", action="store_true",
-                        help="create Desktop + Start menu shortcuts and exit")
+                        help="create Desktop + Start menu shortcuts (Windows) or "
+                             "~/Applications/Desktop Pet.app (Mac) and exit")
     args = ap.parse_args()
     if args.make_icon:
         make_icon(args.make_icon)
         return
-    if IS_WIN and args.install:
-        install_windows()
+    if (IS_WIN or IS_MAC) and args.install:
+        install_windows() if IS_WIN else install_mac()
         return
-    if IS_WIN:
+    if IS_WIN or IS_MAC:
         first_run_setup()
     app = App()
     for _ in range(max(1, args.count)):
