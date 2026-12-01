@@ -8,7 +8,7 @@
 
 ## Features
 
-- 🦀 **16 animals** — Pixel Crab (default), Pixel Koi and Pixel Goldfish 🐟 (float, swim and blow bubbles), Pixel Shrimp 🦐 (does a backwards tail-flip), Pixel Turtle 🐢 (plods along; peekaboo from its shell), Pixel Octopus 🐙 (wiggly tentacles, squirts ink and changes colour), Pixel Orca and Pixel Blue Whale 🐋 (swim and spout water), Pixel Parrot 🦜 (flies, and repeats what the other pets say), Pixel Dragon 🐉 (flies and breathes fire), Pixel Snail 🐌 (very slow; hides in its shell to sleep), Pixel Ghost 👻 (see-through, does a fade-away *BOO!*), Cat, Dog, Bunny, Fox
+- 🦀 **21 animals** — Pixel Crab (default), Pixel Elephant 🐘 (sprays water from its trunk), Pixel Ferret (does the *dook dook* war dance), Pixel Baby Seal 🦭 (scoots and claps), Pixel Rabbit 🐇 (hops and does binkies), Pixel Penguin 🐧 (waddles and belly-slides), Pixel Koi and Pixel Goldfish 🐟 (float, swim and blow bubbles), Pixel Shrimp 🦐 (does a backwards tail-flip), Pixel Turtle 🐢 (plods along; peekaboo from its shell), Pixel Octopus 🐙 (wiggly tentacles, squirts ink and changes colour), Pixel Orca and Pixel Blue Whale 🐋 (swim and spout water), Pixel Parrot 🦜 (flies, and repeats what the other pets say), Pixel Dragon 🐉 (flies and breathes fire), Pixel Snail 🐌 (very slow; hides in its shell to sleep), Pixel Ghost 👻 (see-through, does a fade-away *BOO!*), Cat, Dog, Bunny, Fox
 - 👀 **Eyes follow your mouse**, and it turns to face you
 - 🚶 **Roams on its own** — walks, sits, naps (with floating *z*s), chats in speech bubbles
 - 🖱️ **Left-click** → a trick: jump, spin, dance, hearts
@@ -61,10 +61,11 @@ python3 desktop_pet.py --animal orca        # a killer whale
 python3 desktop_pet.py --animal bluewhale   # a blue whale
 python3 desktop_pet.py --animal dragon      # a baby dragon
 python3 desktop_pet.py --animal octopus     # a wiggly octopus
+python3 desktop_pet.py --animal penguin     # a waddling penguin
 python3 desktop_pet.py --animal parrot --count 2
 ```
 
-Animals: `crab`, `koi`, `goldfish`, `shrimp`, `turtle`, `octopus`, `orca`, `bluewhale`, `parrot`, `dragon`, `snail`, `ghost`, `cat`, `dog`, `bunny`, `fox`, `random`.
+Animals: `crab`, `elephant`, `ferret`, `seal`, `rabbit`, `penguin`, `koi`, `goldfish`, `shrimp`, `turtle`, `octopus`, `orca`, `bluewhale`, `parrot`, `dragon`, `snail`, `ghost`, `cat`, `dog`, `bunny`, `fox`, `random`.
 
 ## Tweaking
 
