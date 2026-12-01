@@ -1,0 +1,71 @@
+# Runs Desktop Pet on a real Mac in GitHub's cloud, so the macOS version can be
+# checked without owning a Mac. Open the run on the "Actions" tab, then download
+# "mac-screenshots" at the bottom of the run page to see the pets on a Mac desktop.
+name: macOS test
+
+on:
+  workflow_dispatch:          # "Run workflow" button on the Actions tab
+  push:
+    paths:
+      - desktop_pet.py
+      - install_mac.sh
+      - .github/workflows/macos-test.yml
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install, exactly like a user would (bash install_mac.sh)
+        env:
+          PET_NO_OPEN: "1"
+        run: bash install_mac.sh
+
+      - name: Check the Desktop Pet.app it made
+        run: |
+          APP="$HOME/Applications/Desktop Pet.app"
+          ls -la "$APP/Contents" "$APP/Contents/MacOS" "$APP/Contents/Resources"
+          plutil -p "$APP/Contents/Info.plist"
+          cat "$APP/Contents/MacOS/desktop-pet"
+          mkdir -p shots
+          sips -s format png "$APP/Contents/Resources/icon.icns" --out shots/app-icon.png
+
+      - name: Start it from the .app (like double-clicking it)
+        run: |
+          open "$HOME/Applications/Desktop Pet.app"
+          sleep 8
+          pgrep -fl desktop_pet.py
+          screencapture -x shots/1-opened-from-app.png
+          pkill -f desktop_pet.py || true
+          sleep 1
+
+      - name: Lots of pets at once (screenshots)
+        run: |
+          .venv/bin/python desktop_pet.py --animal random --count 10 > shots/pets.log 2>&1 &
+          sleep 6;  screencapture -x shots/2-many-pets.png
+          sleep 5;  screencapture -x shots/3-many-pets-later.png
+          kill %1 || true
+          cat shots/pets.log
+          if grep -q "pet error\|Traceback" shots/pets.log; then exit 1; fi
+
+      - name: Self-test with the real mouse (drag, click-through)
+        env:
+          DESKTOP_PET_SELFTEST: "1"
+          DESKTOP_PET_SELFTEST_DIR: shots
+        run: |
+          .venv/bin/python desktop_pet.py --animal crab --count 3 2>&1 | tee shots/selftest.log &
+          PID=$!
+          for i in $(seq 1 60); do kill -0 $PID 2>/dev/null || break; sleep 1; done
+          kill $PID 2>/dev/null || true
+          echo "--------------------------------"
+          cat shots/selftest.txt
+          if grep -q "^FAIL" shots/selftest.txt; then exit 1; fi
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-screenshots
+          path: shots/

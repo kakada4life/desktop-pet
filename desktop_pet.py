@@ -162,6 +162,18 @@ ANIMALS = {
                       sounds=["*sniff sniff*", "I'm a little tank!", "Ready to roll!",
                               "*snuffle*", "Bugs? Yum!", "Armor on!"],
                       pet_msg="*happy snuffle*"),
+    "pufferfish": dict(name="Pixel Pufferfish", body=(0.98, 0.82, 0.35),
+                       belly=(0.98, 0.96, 0.88), dark=(0.62, 0.46, 0.22), ear_in=PINK,
+                       ears="none", tail="none", whiskers=False, stripes=False,
+                       sounds=["*blub*", "I'm not round, I'm fluffy!", "*puff puff*",
+                               "Don't poke me!", "Spiky but sweet", "*tiny fin flutter*"],
+                       pet_msg="*happy little puff*"),
+    "porcupine": dict(name="Pixel Porcupine", body=(0.55, 0.40, 0.30), belly=(0.82, 0.66, 0.52),
+                      dark=(0.40, 0.30, 0.24), ear_in=PINK, ears="none", tail="none",
+                      whiskers=False, stripes=False, speed=0.7,
+                      sounds=["*sniff sniff*", "Free hugs! (carefully)", "*quill rustle*",
+                              "Apple, please?", "I'm a pointy potato", "Don't worry, I'm soft inside"],
+                      pet_msg="*happy squeak*"),
     "ghost": dict(name="Pixel Ghost", body=(0.97, 0.96, 1.0), belly=(0.84, 0.82, 0.97),
                   dark=(0.42, 0.36, 0.66), ear_in=PINK, ears="none", tail="none",
                   whiskers=False, stripes=False,
@@ -188,7 +200,7 @@ ANIMALS = {
                 pet_msg="*tail swish*"),
 }
 PIXEL_PETS = ("crab", "koi", "goldfish", "orca", "bluewhale", "ghost", "parrot", "dragon",
-              "snail", "turtle", "shrimp", "octopus")
+              "snail", "turtle", "shrimp", "octopus", "pufferfish", "porcupine")
 GROUND_SPRITES = ("snail", "turtle", "octopus")   # custom pixel pets with their own draw_*   # drawn as chunky pixel art instead of smooth shapes
 
 # Pixel Koi sprite, facing right. w=white  u=white underside  o=red  k=black  f=fin  m=mouth
@@ -273,6 +285,23 @@ SHRIMP_SPRITE = [
 SHRIMP_COLORS = {"p": (1.0, 0.55, 0.50), "P": (1.0, 0.72, 0.66), "f": (1.0, 0.68, 0.60),
                  "a": (0.95, 0.42, 0.38), "l": (0.95, 0.42, 0.38)}
 
+# Pixel Pufferfish, facing right. y=body  k=spots  w=belly  t=tail  f=fins  m=mouth.
+# Click it (or pick it up) and it puffs into a spiky ball: see draw_puffball().
+PUFFER_SPRITE = [
+    ".........ff........",
+    ".....yyyyyyyy......",
+    "...yyyykyyyykyy....",
+    "ttyyyyyyyyyyyyyyy..",
+    "tttyykyyyyyykyyyyy.",
+    "tttyyyyyyyyyyyyyyym",
+    "ttwwwwwwwwwwwwwwww.",
+    "...wwwwwwwwwwwww...",
+    ".....wwwwwwww......",
+    ".........ff........",
+]
+PUFFER_COLORS = {"y": (0.98, 0.82, 0.35), "k": (0.62, 0.46, 0.22), "w": (0.98, 0.96, 0.88),
+                 "t": (0.95, 0.70, 0.30), "f": (0.95, 0.70, 0.30), "m": (0.92, 0.50, 0.42)}
+
 # Everything that swims: sprite, colours, eye (col,row), blowhole (col,row) or None for
 # bubbles instead of a water spout, and the eye colour.
 SWIMMERS = {
@@ -282,6 +311,8 @@ SWIMMERS = {
                      eye_color=(0.12, 0.08, 0.1)),
     "shrimp": dict(sprite=SHRIMP_SPRITE, colors=SHRIMP_COLORS, eye=(16, 4), blow=None,
                    eye_color=(0.1, 0.06, 0.08)),
+    "pufferfish": dict(sprite=PUFFER_SPRITE, colors=PUFFER_COLORS, eye=(13, 3), blow=None,
+                       eye_color=(0.1, 0.07, 0.08), big_eye=True),
     "orca": dict(sprite=ORCA_SPRITE, colors=ORCA_COLORS, eye=(16, 7), blow=(16, 4),
                  eye_color=(0.08, 0.08, 0.12)),
     "bluewhale": dict(sprite=BLUEWHALE_SPRITE, colors=BLUEWHALE_COLORS, eye=(23, 5),
@@ -534,6 +565,28 @@ WALKERS = {
                 "l": (0.74, 0.60, 0.54), "t": (0.74, 0.60, 0.54), "n": (0.45, 0.32, 0.30)},
         eye=(19, 4), blush=(18, 5), gait="walk", trick="roll",
         ball=dict(radius=6, states=("sleep", "held"))),   # also curls up for "roll"
+    "porcupine": dict(
+        sprite=["......qQqQqQq.........",
+                "....qQqQqQqQqQq.......",
+                "..qQqQqQqQqQqQqQbb....",
+                ".qQqQqQqQqQqQqQbbbbb..",
+                "qQqQqQqQqQqQqQbbbFFF..",
+                ".bbbbbbbbbbbbbbbFFFFFn",
+                "..bbbbbbbbbbbbbbbFFF..",
+                "...LL.ll......LL.ll..."],
+        colors={"q": (0.93, 0.87, 0.76), "Q": (0.42, 0.32, 0.25), "b": (0.55, 0.40, 0.30),
+                "F": (0.82, 0.66, 0.52), "n": (0.25, 0.17, 0.14), "w": (1.0, 1.0, 1.0),
+                "L": (0.42, 0.30, 0.22), "l": (0.42, 0.30, 0.22)},
+        eye=(17, 4), blush=(18, 6), gait="walk", trick="quills",
+        # quills up! (when clicked, or when you pick it up)
+        alt=dict(hide="-", states=("quills", "held"), grid=(0, -3, [
+            "....w...w...w...w.....",
+            "..w.Q.w.Q.w.Q.w.Q.....",
+            "..Q.q.Q.q.Q.q.Q.q.w...",
+            "w.q.Q.q.Q.q.Q.q.Q.Q...",
+            "Q.Q...........Q.......",
+            "q.....................",
+        ]))),
 }
 GROUND_SPRITES += tuple(WALKERS)
 
@@ -782,7 +835,7 @@ class Pet:
         durs = {"jump": 0.75, "spin": 0.9, "happy": 2.0, "dance": 3.6, "boo": 1.8,
                 "fire": 1.4, "peek": 2.0, "flip": 0.7, "ink": 1.2, "colors": 2.6,
                 "spray": 1.6, "dook": 2.2, "clap": 1.8, "binky": 0.9, "slide": 1.6,
-                "roll": 2.6}
+                "roll": 2.6, "puff": 2.6, "quills": 1.8}
         self.set_state(name, durs[name])
         if name == "dance":
             self.say("♪ La la la ♪")
@@ -792,7 +845,8 @@ class Pet:
                                 "dragon": ("fire", "fire"),
                                 "turtle": ("peek", "peek"),
                                 "shrimp": ("flip", "flip"),
-                                "octopus": ("ink", "colors", "colors")}.get(self.animal, ())
+                                "octopus": ("ink", "colors", "colors"),
+                                "pufferfish": ("puff", "puff")}.get(self.animal, ())
         if self.animal in WALKERS:
             tricks += (WALKERS[self.animal]["trick"],) * 2
         self.do_trick(random.choice(tricks))
@@ -809,6 +863,10 @@ class Pet:
             self.say(random.choice(["Ta-da! ✨", "Look, colours!", "Rainbow mode!"]))
         elif self.state == "roll":
             self.say("*curls up*", 0.8)
+        elif self.state == "puff":
+            self.say(random.choice(["*PUFF!*", "*gulp* PUFF!", "I'm a balloon!"]), 1.6)
+        elif self.state == "quills":
+            self.say(random.choice(["*quills up!*", "Don't touch! ...jk", "Spiky mode!"]), 1.6)
         elif self.state in ("spray", "dook", "clap", "binky", "slide"):
             self.say({"spray": "*PFFSHHH!*", "dook": "Dook dook dook!", "clap": "*clap clap clap*",
                       "binky": "*BINKY!*", "slide": "Wheeeee!"}[self.state], 1.6)
@@ -1066,6 +1124,9 @@ class Pet:
             self.x, self.y = self.clamp(self.x + self.dir * 230 * dt * (1 - p * 0.6), self.y)
             if p >= 1:
                 self.after_trick()
+        elif s in ("puff", "quills"):
+            if p >= 1:
+                self.after_trick()
         elif s in ("ink", "colors"):
             if s == "colors" and self.t - self.spawn_t > 0.35:
                 self.spawn_t = self.t
@@ -1248,7 +1309,7 @@ class Pet:
             return "closed"
         if self.state in ("happy", "dance", "spin", "eat", "fire"):
             return "happy"
-        if self.state in ("boo", "flip", "ink") or (self.state == "peek"
+        if self.state in ("boo", "flip", "ink", "puff", "quills") or (self.state == "peek"
                                                      and self.state_t < 1.4):
             return "surprised"
         if self.state in ("colors", "dook", "clap", "binky", "slide", "spray", "roll"):
@@ -1265,7 +1326,8 @@ class Pet:
         sw = {"koi": 50, "goldfish": 40, "orca": 46, "bluewhale": 58, "ghost": 26,
               "parrot": 24, "dragon": 44, "snail": 36, "turtle": 46, "shrimp": 40,
               "octopus": 30, "elephant": 52, "ferret": 46, "seal": 44, "rabbit": 36,
-              "penguin": 26, "armadillo": 44}.get(self.animal, 36)
+              "penguin": 26, "armadillo": 44, "pufferfish": 34,
+              "porcupine": 44}.get(self.animal, 36)
         ellipse(ctx, cx, gy + 1, sw * sh, 5 * sh)
         fill(ctx, (0, 0, 0), (0.16 if self.state != "held" else 0.07)
              * (self.ghost_alpha() if self.animal == "ghost" else 1))
@@ -1290,7 +1352,7 @@ class Pet:
                 self.draw_bowl(ctx, {"parrot": 46, "dragon": 70, "snail": 62, "turtle": 72,
                                      "octopus": 50, "elephant": 80, "ferret": 70, "seal": 66,
                                      "rabbit": 58, "penguin": 42,
-                                     "armadillo": 70}[self.animal])
+                                     "armadillo": 70, "porcupine": 70}[self.animal])
             if self.animal in WALKERS:
                 self.draw_walker(ctx)
             else:
@@ -1397,6 +1459,9 @@ class Pet:
         """Pixel-art koi / orca / blue whale: floats above the ground and wiggles its tail
         as it swims. Called with the context already mirrored so it faces self.dir."""
         spec = SWIMMERS[self.animal]
+        self.sprite_top = None
+        if self.animal == "pufferfish" and self.puff_amount() > 0:
+            return self.draw_puffball(ctx, self.puff_amount())
         sprite, colors = spec["sprite"], spec["colors"]
         P = SWIM_P
         pose, expr = self.pose(), self.expression()
@@ -1446,27 +1511,71 @@ class Pet:
                 px(c, r, color)
 
         ec, er = spec["eye"]
-        lx = self.look[0] * self.dir            # mirrored: + means "towards the nose"
-        ly = -1 if self.look[1] < -0.6 else 0
-        if expr == "dizzy":
-            if int(self.t * 6) % 2 == 0:
-                for dc, dr in ((-1, -1), (1, -1), (0, 0), (-1, 1), (1, 1)):
-                    px(ec + dc, er + dr, eye)
-            else:
-                for dc, dr in ((0, -1), (-1, 0), (0, 0), (1, 0), (0, 1)):
-                    px(ec + dc, er + dr, eye)
-        elif expr == "closed":
-            px(ec, er, eye, 2)
-        elif expr == "happy":
-            px(ec - 1, er, eye)
-            px(ec, er - 1, eye)
-            px(ec + 1, er, eye)
-        elif expr == "surprised":
-            px(ec, er - 1, eye, 2, 2)
-        else:
-            px(ec + (1 if lx > 0.3 else 0), er + ly, eye)
+        self.pixel_eye(px, ec, er, eye, expr, big=spec.get("big_eye", False))
         if expr == "happy" or self.happy > 85:
             px(ec - 1, er + 2, PINK)
+        ctx.restore()
+
+    def puff_amount(self):
+        """Pufferfish: 0 = normal fish, 1 = fully puffed. Puffs up when clicked (its
+        trick) or picked up, then slowly lets the air out."""
+        if self.state == "held":
+            return 1.0
+        if self.state != "puff":
+            return 0.0
+        p = self.state_t / self.state_dur
+        if p < 0.12:
+            return p / 0.12                       # POP! inflate fast
+        if p > 0.75:
+            return max(0.0, (1 - p) / 0.25)       # ...and slowly deflate
+        return 1.0
+
+    def draw_puffball(self, ctx, amount):
+        """Pufferfish puffed up into a round, spiky ball. Context is already mirrored."""
+        P = SWIM_P
+        colors = PUFFER_COLORS
+        R = 4 + round(4 * amount)                 # radius in sprite pixels
+        hover = 14 + round(math.sin(self.t * 2.2) * 3)
+        cy = -hover - (R + 1) * P                 # centre of the ball
+        self.sprite_top = GROUND - self.jump_y + cy - (R + 2) * P
+        expr = self.expression()
+        spike = shade(colors["y"], 0.75)
+        eye = SWIMMERS["pufferfish"]["eye_color"]
+
+        ctx.save()
+        ctx.set_antialias(cairo.ANTIALIAS_NONE)
+
+        def px(c, r, color, w=1, h=1):            # c, r measured from the ball centre
+            ctx.rectangle(c * P, cy + r * P, w * P, h * P)
+            ctx.set_source_rgb(*color)
+            ctx.fill()
+
+        # little tail and fins sticking out of the ball
+        wag = 1 if math.sin(self.t * 8) > 0 else 0
+        for dr in (-1, 0, 1):
+            px(-R - 2, dr + wag - (1 if dr else 0), colors["t"])
+        px(-R - 1, 0, colors["t"])
+        # spikes all around the outside
+        n = 12 + 2 * R
+        for k in range(n):
+            a = 2 * math.pi * k / n + 0.2
+            px(math.floor(math.cos(a) * (R + 0.9)), math.floor(math.sin(a) * (R + 0.9)), spike)
+        # the ball: yellow on top, pale belly underneath, a few spots
+        for i in range(-R, R):
+            for j in range(-R, R):
+                x, y = i + 0.5, j + 0.5
+                if x * x + y * y > R * R:
+                    continue
+                col = colors["w"] if y > R * 0.25 else colors["y"]
+                if col == colors["y"] and (i * 7 + j * 5) % 9 == 0 and abs(i) < R - 1:
+                    col = colors["k"]
+                px(i, j, col)
+        # face at the front: big eyes and a little "o" mouth
+        ec, er = max(1, R // 2 - 1), -max(1, R // 3)
+        self.pixel_eye(px, ec, er, eye, expr, big=True)
+        px(R - 1, 1, colors["m"], 1, 2 if amount > 0.6 else 1)
+        if amount > 0.5:
+            px(ec - 1, er + 3, PINK)
         ctx.restore()
 
     def pixel_eye(self, px, ec, er, eye, expr, big=False):
@@ -1487,6 +1596,7 @@ class Pet:
             return
         if big and expr == "surprised":
             px(ec, er - 1, eye, 2, 3)
+            px(ec, er - 1, (1, 1, 1))             # shine: wide-eyed, not angry
             return
         if expr == "dizzy":
             if int(self.t * 6) % 2 == 0:
@@ -3132,6 +3242,101 @@ if IS_MAC:
             finally:
                 self._open = False
 
+    def mac_selftest(app, out_dir="."):
+        """DESKTOP_PET_SELFTEST=1: on a real Mac, drives the real mouse at the first pet,
+        takes screenshots and prints PASS / FAIL / SKIP lines, then quits. Used by the
+        GitHub Actions Mac test, so the Mac version can be checked without owning a Mac."""
+        results = []
+        pet = app.pets[0]
+        w = pet.win
+
+        def report(ok, name, detail=""):
+            tag = "PASS" if ok is True else "SKIP" if ok is None else "FAIL"
+            results.append(f"{tag}  {name}  {detail}".rstrip())
+            print(results[-1], flush=True)
+
+        def shot(name):
+            subprocess.run(["screencapture", "-x", os.path.join(out_dir, name)])
+
+        def post(kind, x, y):
+            ev = Quartz.CGEventCreateMouseEvent(None, kind, (x, y), Quartz.kCGMouseButtonLeft)
+            Quartz.CGEventPost(Quartz.kCGHIDEventTap, ev)
+
+        state = {}
+
+        def step1():                       # window checks + find a solid pixel of the pet
+            pet.set_state("sit", 999)      # hold still for the test
+            pet.bubble = None
+            w.redraw()
+            report(w.win.isVisible(), "window is on screen")
+            report(w.win.level() >= 3, "window floats above normal windows",
+                   f"level={w.win.level()}")
+            report(not w.win.isOpaque() and not w.win.hasShadow(), "window is transparent")
+            stride, sc = w.surface.get_stride(), w.scale
+            solid = [(x, y) for y in range(0, H, 2) for x in range(0, W, 2)
+                     if w.data[(y * sc) * stride + (x * sc) * 4 + 3] > 220]
+            report(bool(solid), "pet is drawn into the window", f"{len(solid)} solid points")
+            if not solid:
+                return finish()
+            lx, ly = solid[len(solid) // 2]
+            state["target"] = (w.pos[0] + lx, w.pos[1] + ly)
+            state["start"] = (pet.x, pet.y)
+            shot("selftest-1-before.png")
+            post(Quartz.kCGEventMouseMoved, *state["target"])
+            app.ui.later(0.5, step2)
+
+        def step2():                       # did the cursor really move? then press
+            mx, my = pointer_pos()
+            tx, ty = state["target"]
+            if abs(mx - tx) > 3 or abs(my - ty) > 3:
+                report(None, "real mouse tests", "this Mac won't let the test move the mouse "
+                       "(no Accessibility permission)")
+                return finish()
+            report(w.clickable is True, "pet itself catches the mouse")
+            post(Quartz.kCGEventLeftMouseDown, tx, ty)
+            state["i"] = 0
+            app.ui.later(0.2, drag)
+
+        def drag():                        # drag 90 px to the right in small steps
+            state["i"] += 1
+            tx, ty = state["target"]
+            post(Quartz.kCGEventLeftMouseDragged, tx + state["i"] * 10, ty)
+            if state["i"] < 9:
+                app.ui.later(0.05, drag)
+            else:
+                shot("selftest-2-holding.png")
+                report(pet.state == "held", "picking the pet up", f"state={pet.state}")
+                post(Quartz.kCGEventLeftMouseUp, tx + 90, ty)
+                app.ui.later(0.4, step3)
+
+        def step3():
+            moved = pet.x - state["start"][0]
+            report(80 <= moved <= 100, "dragging moves the pet", f"moved {moved:.0f}px")
+            report(not w.pressed and not pet.dragging, "letting go drops the pet")
+            # an empty corner of the window must be click-through
+            corner = (w.pos[0] + 4, w.pos[1] + 4)
+            post(Quartz.kCGEventMouseMoved, *corner)
+            app.ui.later(0.5, step4)
+
+        def step4():
+            report(w.clickable is False, "empty space around the pet is click-through")
+            post(Quartz.kCGEventLeftMouseDown, w.pos[0] + 4, w.pos[1] + 4)
+            post(Quartz.kCGEventLeftMouseUp, w.pos[0] + 4, w.pos[1] + 4)
+            app.ui.later(0.4, step5)
+
+        def step5():
+            report(pet.press is None, "clicking empty space doesn't grab the pet")
+            pet.set_state("happy", 2)
+            app.ui.later(1.0, finish)
+
+        def finish():
+            shot("selftest-3-after.png")
+            with open(os.path.join(out_dir, "selftest.txt"), "w") as f:
+                f.write("\n".join(results) + "\n")
+            app.ui.quit()
+
+        app.ui.later(3.0, step1)
+
     MAC_APP = os.path.expanduser("~/Applications/Desktop Pet.app")
     INSTALLED_MARK = os.path.join(APP_DIR, ".installed")
 
@@ -3218,6 +3423,8 @@ def main():
     app = App()
     for _ in range(max(1, args.count)):
         app.add_pet(args.animal)
+    if IS_MAC and os.environ.get("DESKTOP_PET_SELFTEST"):
+        mac_selftest(app, os.environ.get("DESKTOP_PET_SELFTEST_DIR", "."))
     app.run()
 
 

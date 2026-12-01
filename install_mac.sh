@@ -24,4 +24,6 @@ python3 -m venv "$DIR/.venv"
 "$DIR/.venv/bin/python" -m pip install pycairo pyobjc-framework-Cocoa pyobjc-framework-Quartz
 
 "$DIR/.venv/bin/python" "$DIR/desktop_pet.py" --install
-open "$HOME/Applications/Desktop Pet.app"
+if [ -z "$PET_NO_OPEN" ]; then      # (the automated Mac test sets PET_NO_OPEN)
+  open "$HOME/Applications/Desktop Pet.app"
+fi

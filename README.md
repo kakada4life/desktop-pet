@@ -8,7 +8,7 @@
 
 ## Features
 
-- 🦀 **22 animals** — Pixel Crab (default), Pixel Armadillo (curls into a ball and rolls; sleeps curled up), Pixel Elephant 🐘 (sprays water from its trunk), Pixel Ferret (does the *dook dook* war dance), Pixel Baby Seal 🦭 (scoots and claps), Pixel Rabbit 🐇 (hops and does binkies), Pixel Penguin 🐧 (waddles and belly-slides), Pixel Koi and Pixel Goldfish 🐟 (float, swim and blow bubbles), Pixel Shrimp 🦐 (does a backwards tail-flip), Pixel Turtle 🐢 (plods along; peekaboo from its shell), Pixel Octopus 🐙 (wiggly tentacles, squirts ink and changes colour), Pixel Orca and Pixel Blue Whale 🐋 (swim and spout water), Pixel Parrot 🦜 (flies, and repeats what the other pets say), Pixel Dragon 🐉 (flies and breathes fire), Pixel Snail 🐌 (very slow; hides in its shell to sleep), Pixel Ghost 👻 (see-through, does a fade-away *BOO!*), Cat, Dog, Bunny, Fox
+- 🦀 **24 animals** — Pixel Crab (default), Pixel Pufferfish 🐡 (puffs up into a spiky ball when clicked or picked up), Pixel Porcupine (raises its quills when clicked or picked up), Pixel Armadillo (curls into a ball and rolls; sleeps curled up), Pixel Elephant 🐘 (sprays water from its trunk), Pixel Ferret (does the *dook dook* war dance), Pixel Baby Seal 🦭 (scoots and claps), Pixel Rabbit 🐇 (hops and does binkies), Pixel Penguin 🐧 (waddles and belly-slides), Pixel Koi and Pixel Goldfish 🐟 (float, swim and blow bubbles), Pixel Shrimp 🦐 (does a backwards tail-flip), Pixel Turtle 🐢 (plods along; peekaboo from its shell), Pixel Octopus 🐙 (wiggly tentacles, squirts ink and changes colour), Pixel Orca and Pixel Blue Whale 🐋 (swim and spout water), Pixel Parrot 🦜 (flies, and repeats what the other pets say), Pixel Dragon 🐉 (flies and breathes fire), Pixel Snail 🐌 (very slow; hides in its shell to sleep), Pixel Ghost 👻 (see-through, does a fade-away *BOO!*), Cat, Dog, Bunny, Fox
 - 👀 **Eyes follow your mouse**, and it turns to face you
 - 🚶 **Roams on its own** — walks, sits, naps (with floating *z*s), chats in speech bubbles
 - 🖱️ **Left-click** → a trick: jump, spin, dance, hearts
@@ -78,10 +78,11 @@ python3 desktop_pet.py --animal dragon      # a baby dragon
 python3 desktop_pet.py --animal octopus     # a wiggly octopus
 python3 desktop_pet.py --animal penguin     # a waddling penguin
 python3 desktop_pet.py --animal armadillo   # curls up into a ball
+python3 desktop_pet.py --animal pufferfish  # click it and it puffs up!
 python3 desktop_pet.py --animal parrot --count 2
 ```
 
-Animals: `crab`, `armadillo`, `elephant`, `ferret`, `seal`, `rabbit`, `penguin`, `koi`, `goldfish`, `shrimp`, `turtle`, `octopus`, `orca`, `bluewhale`, `parrot`, `dragon`, `snail`, `ghost`, `cat`, `dog`, `bunny`, `fox`, `random`.
+Animals: `crab`, `pufferfish`, `porcupine`, `armadillo`, `elephant`, `ferret`, `seal`, `rabbit`, `penguin`, `koi`, `goldfish`, `shrimp`, `turtle`, `octopus`, `orca`, `bluewhale`, `parrot`, `dragon`, `snail`, `ghost`, `cat`, `dog`, `bunny`, `fox`, `random`.
 
 ## Tweaking
 
