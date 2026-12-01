@@ -1,0 +1,72 @@
+<p align="center"><img src="assets/icon.png" width="120" alt="Pixel crab icon"></p>
+
+<h1 align="center">Desktop Pet</h1>
+
+<p align="center">A little animal that lives on your desktop: it roams around, watches your mouse, does tricks, naps, gets hungry — and gets dizzy if you shake it. Works on <b>Linux</b> and <b>Windows</b>.</p>
+
+<p align="center"><img src="assets/preview.png" alt="The pets: pixel crab, cat, dog, bunny and fox"></p>
+
+## Features
+
+- 🦀 **5 animals** — Pixel Crab (default), Cat, Dog, Bunny, Fox
+- 👀 **Eyes follow your mouse**, and it turns to face you
+- 🚶 **Roams on its own** — walks, sits, naps (with floating *z*s), chats in speech bubbles
+- 🖱️ **Left-click** → a trick: jump, spin, dance, hearts
+- ✋ **Drag it** to pick it up — it swings as you move it
+- 😵 **Shake it fast** → it gets dizzy (spiral / X eyes, circling stars, staggering)
+- 🤗 **Rub the mouse over it** to pet it
+- 🍖 **Needs** — hunger, energy and happiness; it tells you when it's hungry or sleepy
+- 👫 **Add friends** — several pets at once, and they say hi when they meet
+- 🪟 Fully transparent, click-through background, always on top, no taskbar entry
+
+### Right-click menu
+
+Feed · Play (chases your cursor) · Come here · Dance · Do a trick · Sleep / Wake up · Change animal · Add a friend · Send this one home · Hide all for 15 minutes · Start when I log in · Quit
+
+## Install
+
+### Ubuntu / Linux
+
+```bash
+sudo apt install python3-gi python3-gi-cairo python3-cairo   # usually only python3-gi-cairo is missing
+git clone https://github.com/kakada4life/desktop-pet.git
+cd desktop-pet
+bash install.sh
+```
+
+Then open **Desktop Pet** from the app menu (Super key) or the desktop icon.
+On GNOME, if the desktop icon says *untrusted*, right-click it → **Allow Launching**.
+
+Works on X11 and Wayland (it runs through XWayland so it can move its window freely).
+
+### Windows
+
+1. Install **Python 3** from [python.org](https://www.python.org/downloads/) — tick **"Add python.exe to PATH"**.
+2. Download this repo (green **Code** button → **Download ZIP**) and unzip it.
+3. Double-click **`install_windows.bat`**.
+
+It installs `pycairo`, adds a **Desktop Pet** shortcut to your desktop and Start menu, and starts the pet.
+
+## Run from a terminal
+
+```bash
+python3 desktop_pet.py                      # one pixel crab
+python3 desktop_pet.py --animal random      # a random animal
+python3 desktop_pet.py --animal fox --count 3
+```
+
+Animals: `crab`, `cat`, `dog`, `bunny`, `fox`, `random`.
+
+## Tweaking
+
+Everything is in the single file [`desktop_pet.py`](desktop_pet.py) and all the art is drawn in code with cairo — no image files.
+
+- `DIZZY_AT` — how hard you need to shake it before it gets dizzy (lower = dizzier)
+- `ANIMALS` — colours, sounds and petting messages for each animal
+- `CHATTER` — random things it says
+
+## How it works
+
+- **Drawing:** every frame is drawn with [pycairo](https://pycairo.readthedocs.io/) at ~30 fps.
+- **Linux:** a GTK 3 override-redirect window with an RGBA visual; only the area around the pet receives clicks.
+- **Windows:** a tkinter window turned into a Win32 *layered window*; cairo draws straight into a DIB that is shown with `UpdateLayeredWindow`, giving per-pixel transparency (fully transparent pixels are click-through).
