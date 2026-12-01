@@ -64,6 +64,72 @@ ANIMALS = {
                  sounds=["*clack clack*", "Ship it!", "Hello, world!", "Compiling...",
                          "*happy pinch*", "No bugs here!"],
                  pet_msg="*happy clacking*"),
+    "koi": dict(name="Pixel Koi", body=(0.98, 0.96, 0.92), belly=(0.86, 0.83, 0.80),
+                dark=(0.14, 0.12, 0.13), ear_in=PINK, ears="none", tail="none",
+                whiskers=False, stripes=False,
+                sounds=["*blub blub*", "Glub?", "*bubbles*", "Splish!", "Good luck to you!",
+                        "Just keep swimming"],
+                pet_msg="*happy splash*"),
+    "orca": dict(name="Pixel Orca", body=(0.13, 0.14, 0.20), belly=(0.97, 0.97, 0.98),
+                 dark=(0.13, 0.14, 0.20), ear_in=PINK, ears="none", tail="none",
+                 whiskers=False, stripes=False,
+                 sounds=["*eeek eek!*", "*click click*", "Splash time!", "*happy squeak*",
+                         "Fin-tastic!", "Orca-nized and ready!"],
+                 pet_msg="*happy whistle*"),
+    "bluewhale": dict(name="Pixel Blue Whale", body=(0.36, 0.55, 0.80),
+                      belly=(0.80, 0.88, 0.96), dark=(0.25, 0.40, 0.62), ear_in=PINK,
+                      ears="none", tail="none", whiskers=False, stripes=False,
+                      sounds=["*wooooOOOOmm*", "*pffshhh*", "Big hugs!", "I'm a gentle giant",
+                              "Krill, anyone?", "*whale song*"],
+                      pet_msg="*rumbly happy song*"),
+    "goldfish": dict(name="Pixel Goldfish", body=(1.0, 0.55, 0.12), belly=(1.0, 0.78, 0.35),
+                     dark=(0.85, 0.35, 0.1), ear_in=PINK, ears="none", tail="none",
+                     whiskers=False, stripes=False,
+                     sounds=["*blub*", "Ooh, a castle!", "Hi! I'm new here! ...oh wait",
+                             "What was I saying?", "*blub blub*", "Shiny!"],
+                     pet_msg="*happy wiggle*"),
+    "parrot": dict(name="Pixel Parrot", body=(0.88, 0.18, 0.18), belly=(1.0, 0.78, 0.35),
+                   dark=(0.2, 0.42, 0.85), ear_in=PINK, ears="none", tail="none",
+                   whiskers=False, stripes=False,
+                   sounds=["*SQUAWK!*", "Hello! Hello!", "Pretty bird!", "Want a cracker!",
+                           "Who's a good bird?", "*whistles*"],
+                   pet_msg="*happy head bob*"),
+    "dragon": dict(name="Pixel Dragon", body=(0.36, 0.25, 0.55), belly=(1.0, 0.86, 0.55),
+                   dark=(0.27, 0.18, 0.42), ear_in=PINK, ears="none", tail="none",
+                   whiskers=False, stripes=False,
+                   sounds=["Rawr!", "*tiny roar*", "I'm very fierce!", "*puff puff*",
+                           "Where's my treasure?", "*flap flap*"],
+                   pet_msg="*happy rumble*"),
+    "snail": dict(name="Pixel Snail", body=(0.72, 0.82, 0.58), belly=(0.72, 0.82, 0.58),
+                  dark=(0.55, 0.32, 0.18), ear_in=PINK, ears="none", tail="none",
+                  whiskers=False, stripes=False, speed=0.3,
+                  sounds=["...", "I'm in no hurry", "Zoom zoom! (slowly)", "*munch munch*",
+                          "Almost there...", "Slow and steady!"],
+                  pet_msg="*happy shell wiggle*"),
+    "turtle": dict(name="Pixel Turtle", body=(0.40, 0.70, 0.38), belly=(0.95, 0.86, 0.55),
+                   dark=(0.26, 0.50, 0.28), ear_in=PINK, ears="none", tail="none",
+                   whiskers=False, stripes=False, speed=0.5,
+                   sounds=["*slow blink*", "Shell yeah!", "Turtley awesome!", "*munch*",
+                           "Take it easy~", "I've got a home everywhere"],
+                   pet_msg="*happy shell wiggle*"),
+    "shrimp": dict(name="Pixel Shrimp", body=(1.0, 0.55, 0.50), belly=(1.0, 0.72, 0.66),
+                   dark=(0.95, 0.42, 0.38), ear_in=PINK, ears="none", tail="none",
+                   whiskers=False, stripes=False,
+                   sounds=["*click*", "I'm small but mighty!", "Shrimply the best!",
+                           "*wiggles antennae*", "No, YOU'RE shrimp!", "*swish*"],
+                   pet_msg="*happy antenna twirl*"),
+    "octopus": dict(name="Pixel Octopus", body=(0.98, 0.52, 0.62), belly=(1.0, 0.75, 0.80),
+                    dark=(0.80, 0.34, 0.45), ear_in=PINK, ears="none", tail="none",
+                    whiskers=False, stripes=False,
+                    sounds=["*blub*", "Eight hugs for you!", "I have 3 hearts <3",
+                            "*wiggly wiggle*", "Ink-credible!", "Hug me! x8"],
+                    pet_msg="*happy tentacle hug*"),
+    "ghost": dict(name="Pixel Ghost", body=(0.97, 0.96, 1.0), belly=(0.84, 0.82, 0.97),
+                  dark=(0.42, 0.36, 0.66), ear_in=PINK, ears="none", tail="none",
+                  whiskers=False, stripes=False,
+                  sounds=["Boo!", "*wooOOoo*", "I'm not scary, promise!", "Boo-hoo... jk!",
+                          "*floats spookily*", "Hehe, peekaboo!"],
+                  pet_msg="*happy haunting*"),
     "cat": dict(name="Cat", body=(0.97, 0.63, 0.27), belly=(1.0, 0.89, 0.72),
                 dark=(0.82, 0.46, 0.16), ear_in=(1.0, 0.72, 0.74), ears="pointy",
                 tail="long", whiskers=True, stripes=True,
@@ -83,6 +149,267 @@ ANIMALS = {
                 sounds=["Yip!", "Ack-ack!", "*sniff sniff*", "Hehe~"],
                 pet_msg="*tail swish*"),
 }
+PIXEL_PETS = ("crab", "koi", "goldfish", "orca", "bluewhale", "ghost", "parrot", "dragon",
+              "snail", "turtle", "shrimp", "octopus")
+GROUND_SPRITES = ("snail", "turtle", "octopus")   # custom pixel pets with their own draw_*   # drawn as chunky pixel art instead of smooth shapes
+
+# Pixel Koi sprite, facing right. w=white  u=white underside  o=red  k=black  f=fin  m=mouth
+KOI_SPRITE = [
+    "...............ff.........",
+    "fff...........ffff........",
+    "ffff.......wwooooow.......",
+    ".fff.....wwoooooooowww....",
+    "..fff..wwwkoooowwwwooooo..",
+    "...ffwwwwwwkkwwwwwwooowwow",
+    "...ffwwwwwoooowwwwwwwwwwwm",
+    "..fffuwwwoooooowwwwwwwwwu.",
+    ".ffff..uuwwwwwwwwwwwwwuu..",
+    "fff......uuuuuuuuuuuu.....",
+    "...........fff....ff......",
+]
+KOI_COLORS = {"w": (0.98, 0.96, 0.92), "u": (0.86, 0.83, 0.80), "o": (0.93, 0.33, 0.14),
+              "k": (0.14, 0.12, 0.13), "f": (1.0, 0.62, 0.45), "m": (0.93, 0.33, 0.14)}
+
+# Pixel Orca, facing right. k=black  w=white  g=grey saddle  m=mouth
+ORCA_SPRITE = [
+    "..........kk..........",
+    ".........kkk..........",
+    "........kkkk..........",
+    "kk.....kkkkkkkkk......",
+    "kkk..kkkkkkkkkkkkkk...",
+    ".kkkkkkkggkkkkkkkkkk..",
+    "..kkkkkkkkkkkkwwwwkkk.",
+    "..kkkkkkkkkkkkwwwwkkkk",
+    ".kkkkwwkkkkkkkkkkkkkkk",
+    "kkk...wwwwkkkwwwwwwwwm",
+    "kk.....kkwwwwwwwwwwww.",
+    "..............kkk.....",
+]
+ORCA_COLORS = {"k": (0.13, 0.14, 0.20), "w": (0.97, 0.97, 0.98), "g": (0.70, 0.72, 0.78),
+               "m": (0.97, 0.97, 0.98)}
+
+# Pixel Blue Whale, facing right. b=blue  L=light mottling  g/u=throat grooves  m=mouth
+BLUEWHALE_SPRITE = [
+    "........bb..................",
+    "bb.....bbbbbbbbbbbbbb.......",
+    "bbb..bbbbbbbbbbbbbbbbbbbb...",
+    ".bbbbbbbLbbbbbbbLbbbbbbbbbb.",
+    "..bbbbbbbbbbbbLbbbbbbbbLbbbb",
+    "..bbbbbbbbbbbbbbbbbbbbbbbbbb",
+    ".bbbbbbbbbbbbbbbbbbbbbbbbbbm",
+    "bbb..bbbbbbbbbbbbgugugugugu.",
+    "bb.....bbbbbbbbbbbugugugug..",
+    ".....................bbb....",
+]
+BLUEWHALE_COLORS = {"b": (0.36, 0.55, 0.80), "L": (0.55, 0.72, 0.92),
+                    "g": (0.70, 0.72, 0.78), "u": (0.80, 0.88, 0.96), "m": (0.25, 0.40, 0.62)}
+
+# Pixel Goldfish, facing right. o=orange  y=gold gill  f=fin  m=mouth
+GOLDFISH_SPRITE = [
+    "ff.........ooo........",
+    "fff.......ooooo.......",
+    "ffff....ooooooooo.....",
+    ".fffff.oooooooooooo...",
+    "..fffffoooooooyyoooo..",
+    "...ffffoooooooyyyoooom",
+    "..fffffooooooooyooooo.",
+    ".fffff.oooooooooooo...",
+    "ffff.....ooooooooo....",
+    "fff........ff.ff......",
+]
+GOLDFISH_COLORS = {"o": (1.0, 0.55, 0.12), "y": (1.0, 0.78, 0.35), "f": (1.0, 0.72, 0.45),
+                   "m": (0.85, 0.35, 0.1)}
+
+# Pixel Shrimp, facing right. p=body  P=shell stripes  f=tail fan  a=antennae  l=legs
+SHRIMP_SPRITE = [
+    "....................aaa",
+    "..................aa...",
+    ".........pppppp.aa.....",
+    "......pppPppPpppa......",
+    "....ppPppPppPppppp.....",
+    "..ffpppppppppppppppp...",
+    ".ffffpppppppppppppppa..",
+    "fff..pp.....ppppppp.aaa",
+    "ff..........l.l.l.l....",
+]
+SHRIMP_COLORS = {"p": (1.0, 0.55, 0.50), "P": (1.0, 0.72, 0.66), "f": (1.0, 0.68, 0.60),
+                 "a": (0.95, 0.42, 0.38), "l": (0.95, 0.42, 0.38)}
+
+# Everything that swims: sprite, colours, eye (col,row), blowhole (col,row) or None for
+# bubbles instead of a water spout, and the eye colour.
+SWIMMERS = {
+    "koi": dict(sprite=KOI_SPRITE, colors=KOI_COLORS, eye=(21, 5), blow=None,
+                eye_color=KOI_COLORS["k"]),
+    "goldfish": dict(sprite=GOLDFISH_SPRITE, colors=GOLDFISH_COLORS, eye=(17, 4), blow=None,
+                     eye_color=(0.12, 0.08, 0.1)),
+    "shrimp": dict(sprite=SHRIMP_SPRITE, colors=SHRIMP_COLORS, eye=(16, 4), blow=None,
+                   eye_color=(0.1, 0.06, 0.08)),
+    "orca": dict(sprite=ORCA_SPRITE, colors=ORCA_COLORS, eye=(16, 7), blow=(16, 4),
+                 eye_color=(0.08, 0.08, 0.12)),
+    "bluewhale": dict(sprite=BLUEWHALE_SPRITE, colors=BLUEWHALE_COLORS, eye=(23, 5),
+                      blow=(21, 2), eye_color=(0.08, 0.10, 0.16)),
+}
+SWIM_P = 5     # screen pixels per sprite pixel
+
+
+def swimmer_point(animal, col, row, hover=14):
+    """Where sprite cell (col,row) lands in the window when facing right (dir = 1)."""
+    spr = SWIMMERS[animal]["sprite"]
+    x = (col - len(spr[0]) / 2) * SWIM_P
+    y = -hover - (len(spr) - row) * SWIM_P
+    return x, y
+
+
+# Flyers perch on the ground and take off, flapping, when they move.
+# Wings are (col, row, grid) overlays drawn behind the body.
+PARROT_SPRITE = [   # r=red  w=white face  B=beak  k=lower beak  y/g/b=wing  o=feet
+    ".....rrrr.....",
+    "....rrrrrr....",
+    "...rrrrwwwr...",
+    "...rrrrwwwwBB.",
+    "...rrrrrwwwBBB",
+    "...rrrrrrrkBBB",
+    "...rrrrrrrkkB.",
+    "..rrryyyyrrr..",
+    "..rryyyyyyrr..",
+    "..rrggggyyrr..",
+    "..rrbbbbbbrr..",
+    "..rrbbbbbbr...",
+    "...rbbbbbrr...",
+    "..bbbbbrr.....",
+    ".bbbr.o..o....",
+    "bbr..oo.oo....",
+    "br............",
+]
+PARROT_COLORS = {"r": (0.88, 0.18, 0.18), "w": (0.98, 0.96, 0.94), "B": (0.95, 0.92, 0.85),
+                 "k": (0.2, 0.18, 0.2), "y": (1.0, 0.78, 0.35), "g": (0.3, 0.7, 0.35),
+                 "b": (0.2, 0.42, 0.85), "o": (0.55, 0.55, 0.58)}
+DRAGON_SPRITE = [   # d=scales  B=belly  H=horns  S=spikes  n=snout  m=mouth  D=feet
+    "...............H....H.",
+    "...............HH..HH.",
+    "..............dddddddd",
+    ".............ddddddddd",
+    ".............ddddddddd",
+    "......S.S....ddddddddn",
+    ".....ddddddd.dddddddnn",
+    "....dddddddddddddBBmm.",
+    "...ddddddddddddBBBB...",
+    "..dddddddddddddBBBB...",
+    ".dd..dddddddddBBBB....",
+    "dS...dddddddddBBB.....",
+    "SS....DD...DD.........",
+]
+DRAGON_COLORS = {"d": (0.36, 0.25, 0.55), "B": (1.0, 0.86, 0.55), "H": (1.0, 0.82, 0.3),
+                 "S": (1.0, 0.82, 0.3), "n": (0.5, 0.38, 0.7), "m": (0.27, 0.18, 0.42),
+                 "D": (0.27, 0.18, 0.42), "w": (0.45, 0.80, 0.74)}
+FLYERS = {
+    "parrot": dict(sprite=PARROT_SPRITE, colors=PARROT_COLORS, P=5, eye=(8, 3), mouth=(10, 6),
+                   mouth_open="k", feet="o", height=30, fold=None,
+                   up=(-5, 0, ["bb.........",
+                               ".bbg.......",
+                               "..bbgyy....",
+                               "...bbgyyy..",
+                               "....bbgyyyr",
+                               ".....bgyyrr",
+                               "......ryrr."]),
+                   down=(-4, 8, ["......ryyrr",
+                                 "....bbgyyyr",
+                                 "..bbbgyyy..",
+                                 ".bbbgg.....",
+                                 "bbb........"])),
+    "dragon": dict(sprite=DRAGON_SPRITE, colors=DRAGON_COLORS, P=5, eye=(18, 3), mouth=(19, 7),
+                   mouth_open="D", feet="D", height=34, snout=(21, 6),
+                   fold=(7, 4, ["..dd..",
+                                ".dwwd.",
+                                "dwwwd.",
+                                "dddd.."]),
+                   up=(3, -1, ["dd..........",
+                               "dwdd........",
+                               "dwwwdd......",
+                               ".dwwwwdd....",
+                               ".dwwwwwwd...",
+                               "..dwwwwwwd..",
+                               "...ddddddd.."]),
+                   down=(4, 9, ["..dddddddd..",
+                                "..dwwwwwwd..",
+                                "...dwwwwd...",
+                                "....dwwwd...",
+                                ".....dwd....",
+                                "......d....."])),
+}
+
+# Pixel Snail. h/H=shell spiral  s=body. The eye stalks are drawn in code so they can move.
+SNAIL_SPRITE = [
+    "................",
+    "................",
+    "....hhhh........",
+    "..hhHHHHhh......",
+    ".hHHhhhhHHh.sss.",
+    ".hHhHHHHhHhsssss",
+    "hHhHhhhHhHhsssss",
+    "hHhHhHHhHHhsssss",
+    "hHhHHhhHHhhssss.",
+    ".hHHHHHHHhssss..",
+    "sshhhhhhhsssss..",
+    ".sssssssssssss..",
+]
+SNAIL_COLORS = {"h": (0.55, 0.32, 0.18), "H": (0.88, 0.62, 0.36), "s": (0.72, 0.82, 0.58)}
+
+# Pixel Turtle, facing right. G/g=shell  y=shell rim  h=head  L=legs  t=tail
+TURTLE_SPRITE = [
+    "......GGGGGG.........",
+    "....GGgGGGGgGG.......",
+    "...GgGGGgGGGGgG..hhh.",
+    "..GGGgggGGggGGGGhhhhh",
+    "..GgGGGGgGGGGgGGhhhhh",
+    ".tGGGGGGGGGGGGGGhhhh.",
+    "tt.yyyyyyyyyyyyyhh...",
+    "...LL.LL...LL.LL.....",
+    "...LL.LL...LL.LL.....",
+]
+TURTLE_COLORS = {"G": (0.40, 0.70, 0.38), "g": (0.26, 0.50, 0.28), "y": (0.95, 0.86, 0.55),
+                 "h": (0.62, 0.84, 0.55), "L": (0.62, 0.84, 0.55), "t": (0.62, 0.84, 0.55)}
+
+# Pixel Octopus head (front view). The tentacles are drawn in code so they can wiggle.
+OCTOPUS_HEAD = [
+    "....pppppppp....",
+    "..pppppppppppp..",
+    ".pppPPppppppppp.",
+    ".ppPPpppppppppp.",
+    "pppppppppppppppp",
+    "pppppppppppppppp",
+    "pppppppppppppppp",
+    "pppppppppppppppp",
+    ".pppppppppppppp.",
+    "..pppppppppppp..",
+]
+OCTOPUS_TENTACLES = (1, 5, 9, 13)   # left column of each 2-wide tentacle
+OCTOPUS_LEN = 5
+
+# Pixel Ghost sprite, facing right (its tail curls away behind it). w=body  s=shadow side
+GHOST_SPRITE = [
+    "....wwwwww....",
+    "..wwwwwwwwww..",
+    ".wwwwwwwwwwww.",
+    ".wwwwwwwwwwww.",
+    "wwwwwwwwwwwwww",
+    "wwwwwwwwwwwwww",
+    "wwwwwwwwwwwwww",
+    "wwwwwwwwwwwwww",
+    "swwwwwwwwwwwww",
+    "swwwwwwwwwwwww",
+    ".swwwwwwwwwww.",
+    ".sswwwwwwwwww.",
+    "..sswwwwwwww..",
+    "...sswwwwww...",
+    "..ssswwww.....",
+    ".ssssww.......",
+    ".sss..........",
+    "..s...........",
+]
+GHOST_COLORS = {"w": (0.97, 0.96, 1.0), "s": (0.84, 0.82, 0.97)}
+GHOST_LINE = (0.42, 0.36, 0.66)
+
 CHATTER = ["Hi there!", "Whatcha doing?", "*yawn*", "Nice desktop!", "Pet me!",
            "Hello human", "Working hard?", "Take a break!", "I like it here",
            "Drink some water!", "You're doing great"]
@@ -187,6 +514,9 @@ class Pet:
         self.drag_vx = 0.0        # horizontal drag speed (for swinging)
         self.last_drag = None     # (x, y, time) of the previous drag event
         self.spawn_t = 0.0
+        self.fly = 0.0            # flyers: 0 = perched, 1 = flying
+        self.hover = 0            # how high the sprite floats this frame (pixel pets)
+        self.sprite_top = None    # window y of the top of the sprite (for the speech bubble)
         self.x = self.y = 0.0
         self.win = None
         if headless:
@@ -210,9 +540,33 @@ class Pet:
         y = min(max(y, y0 + 110 - GROUND), y1 - 4 - GROUND)
         return x, y
 
+    def sprite_geom(self):
+        """(rows, cols, P, eye) for flyers and the GROUND_SPRITES pets."""
+        if self.animal in FLYERS:
+            f = FLYERS[self.animal]
+            return len(f["sprite"]), len(f["sprite"][0]), f["P"], f["eye"]
+        return {"snail": (12, 16, 5, (13, 0)),
+                "turtle": (len(TURTLE_SPRITE), len(TURTLE_SPRITE[0]), 5, (19, 3)),
+                "octopus": (len(OCTOPUS_HEAD) + OCTOPUS_LEN, 16, 5, (7, 5))}[self.animal]
+
+    def cell_point(self, col, row):
+        """Window position of sprite cell (col,row) for flyers and GROUND_SPRITES."""
+        rows, cols, P, _ = self.sprite_geom()
+        x = (col + 0.5 - cols / 2) * P * self.dir
+        y = -self.hover - (rows - row - 0.5) * P
+        return W / 2 + x, GROUND + y - self.jump_y
+
     def head_screen(self):
+        if self.animal in FLYERS or self.animal in GROUND_SPRITES:
+            hx, hy = self.cell_point(*self.sprite_geom()[3])
+            return self.x + hx, self.y + hy
         if self.animal == "crab":
             return self.x + W / 2, self.y + GROUND - 33 - self.jump_y
+        if self.animal in SWIMMERS:
+            ex, ey = swimmer_point(self.animal, *SWIMMERS[self.animal]["eye"])
+            return self.x + W / 2 + ex * self.dir, self.y + GROUND + ey - self.jump_y
+        if self.animal == "ghost":
+            return self.x + W / 2 + 4 * self.dir, self.y + GROUND - 78 - self.jump_y
         return self.x + W / 2 + 30 * self.dir, self.y + GROUND - 55 - self.jump_y
 
     # ------------------------------------------------------------ behaviour
@@ -224,6 +578,8 @@ class Pet:
 
     def say(self, text, secs=2.6):
         self.bubble = [text, secs]
+        if self.app and self.animal != "parrot" and not text.startswith("*"):
+            self.app.heard = text            # the parrot listens...
 
     def sound(self):
         return random.choice(ANIMALS[self.animal]["sounds"])
@@ -253,7 +609,11 @@ class Pet:
         elif pick == "come":
             self.come(quiet=True)
         else:
-            self.say(random.choice(CHATTER + [self.sound()]))
+            heard = getattr(self.app, "heard", None)
+            if self.animal == "parrot" and heard and random.random() < 0.5:
+                self.say(f"{heard.rstrip('!.?~')}! *squawk*")       # ...and repeats it
+            else:
+                self.say(random.choice(CHATTER + [self.sound()]))
             self.set_state("idle", 3)
 
     def after_trick(self):
@@ -264,14 +624,31 @@ class Pet:
 
     # ------------------------------------------------------------ actions (menu / clicks)
     def do_trick(self, name):
-        durs = {"jump": 0.75, "spin": 0.9, "happy": 2.0, "dance": 3.6}
+        durs = {"jump": 0.75, "spin": 0.9, "happy": 2.0, "dance": 3.6, "boo": 1.8,
+                "fire": 1.4, "peek": 2.0, "flip": 0.7, "ink": 1.2, "colors": 2.6}
         self.set_state(name, durs[name])
         if name == "dance":
             self.say("♪ La la la ♪")
 
     def random_trick(self):
-        self.do_trick(random.choice(self.TRICKS))
-        if self.state != "dance":
+        tricks = self.TRICKS + {"ghost": ("boo", "boo"),
+                                "dragon": ("fire", "fire"),
+                                "turtle": ("peek", "peek"),
+                                "shrimp": ("flip", "flip"),
+                                "octopus": ("ink", "colors", "colors")}.get(self.animal, ())
+        self.do_trick(random.choice(tricks))
+        if self.state == "fire":
+            self.say(random.choice(["RAWR!", "Fire!!", "*fwoosh*"]), 1.4)
+        elif self.state == "peek":
+            self.say("*hides*", 1.2)
+        elif self.state == "flip":
+            self.say(random.choice(["*zoom!*", "Wheee!", "Backwards!"]), 1.2)
+        elif self.state == "ink":
+            self.say("*squirt!*", 1.2)
+            self.squirt_ink()
+        elif self.state == "colors":
+            self.say(random.choice(["Ta-da! ✨", "Look, colours!", "Rainbow mode!"]))
+        elif self.state not in ("dance", "boo"):
             self.say(self.sound())
 
     def on_click(self):
@@ -312,6 +689,39 @@ class Pet:
             self.set_state("sleep", random.uniform(20, 40))
 
     # ------------------------------------------------------------ particles
+    def breathe(self, kind="flame", n=1):
+        """Dragon: puffs of fire (or sleepy smoke) out of the snout."""
+        x, y = self.cell_point(*FLYERS["dragon"]["snout"])
+        x += 4 * self.dir
+        for _ in range(n):
+            self.spawn(kind, x, y)
+            if kind == "flame":
+                self.particles[-1].update(vx=self.dir * random.uniform(70, 120),
+                                          vy=random.uniform(-18, 10), life=0.55, max=0.55,
+                                          size=random.uniform(4, 7))
+            else:
+                self.particles[-1].update(vx=self.dir * random.uniform(5, 15),
+                                          vy=random.uniform(-22, -14), life=1.6, max=1.6,
+                                          size=random.uniform(3, 5))
+
+    def squirt_ink(self):
+        """Octopus: a puff of ink cloud from under the tentacles."""
+        for _ in range(14):
+            self.spawn("ink", W / 2 + random.uniform(-25, 25), GROUND - 10 - self.jump_y)
+            self.particles[-1].update(vx=random.uniform(-45, 45), vy=random.uniform(-25, 10),
+                                      life=1.3, max=1.3, size=random.uniform(5, 9))
+
+    def spout(self):
+        """Whale: a little fountain of water drops out of the blowhole."""
+        bx, by = swimmer_point(self.animal, *SWIMMERS[self.animal]["blow"])
+        x, y = W / 2 + (bx + SWIM_P / 2) * self.dir, GROUND + by - self.jump_y
+        for i in range(9):
+            self.spawn("drop", x, y)
+            spread = (i - 4) * 5
+            self.particles[-1].update(vx=spread + random.uniform(-3, 3),
+                                      vy=random.uniform(-70, -45) + abs(spread) * 0.8,
+                                      life=0.9, max=0.9, size=random.uniform(2.5, 4))
+
     def spawn(self, kind, x=None, y=None):
         hx = W / 2 + 30 * self.dir
         self.particles.append(dict(
@@ -374,7 +784,7 @@ class Pet:
 
         self.moving = False
         if s in ("walk", "come", "chase"):
-            speed = {"walk": 75, "come": 160, "chase": 270}[s]
+            speed = {"walk": 75, "come": 160, "chase": 270}[s] * ANIMALS[self.animal].get("speed", 1)
             if s == "chase":
                 if self.t > self.play_until:
                     self.say("That was fun!")
@@ -435,6 +845,34 @@ class Pet:
             if p >= 1:
                 self.happy = min(100, self.happy + 3)
                 self.after_trick()
+        elif s == "fire":      # dragon: a little burst of fire
+            if self.t - self.spawn_t > 0.05 and p < 0.75:
+                self.spawn_t = self.t
+                self.breathe("flame", 2)
+            if p >= 1:
+                self.after_trick()
+        elif s == "peek":      # turtle: hides in its shell, then peeks back out
+            if p >= 0.7 and not self.bubble:
+                self.say(random.choice(["Peekaboo!", "Is it safe?", "Hehe!"]), 1.2)
+            if p >= 1:
+                self.after_trick()
+        elif s == "flip":      # shrimp: a quick tail-flip dash backwards
+            self.x, self.y = self.clamp(self.x - self.dir * 320 * dt * (1 - p), self.y)
+            self.jump_y = math.sin(math.pi * min(p, 1)) * 16
+            if p >= 1:
+                self.after_trick()
+        elif s in ("ink", "colors"):
+            if s == "colors" and self.t - self.spawn_t > 0.35:
+                self.spawn_t = self.t
+                self.spawn("star")
+            if p >= 1:
+                self.after_trick()
+        elif s == "boo":       # ghost: fades away... then pops back with a BOO!
+            if p >= 0.5 and not self.bubble:
+                self.say("BOO!", 1.2)
+                self.jump_y = 0
+            if p >= 1:
+                self.after_trick()
         elif s == "dance":
             beat = int(self.state_t / 0.4)
             self.dir = 1 if beat % 2 == 0 else -1
@@ -449,7 +887,13 @@ class Pet:
             self.hunger = max(0.0, self.hunger - dt * 30)
             if self.t - self.spawn_t > 0.5:
                 self.spawn_t = self.t
-                self.spawn("crumb", W / 2 + 50 * self.dir, GROUND - 14)
+                if self.animal in SWIMMERS:     # food sprinkled from above
+                    mx, _ = swimmer_point(self.animal, len(SWIMMERS[self.animal]["sprite"][0]), 0)
+                    self.spawn("flake", W / 2 + (mx + 4) * self.dir + random.uniform(-8, 8),
+                               GROUND - 112)
+                    self.particles[-1].update(vx=random.uniform(-3, 3), vy=40)
+                else:
+                    self.spawn("crumb", W / 2 + 50 * self.dir, GROUND - 14)
             if p >= 1:
                 self.hunger = 0
                 self.happy = min(100, self.happy + 15)
@@ -473,6 +917,29 @@ class Pet:
                 self.say(random.choice(["I'm okay!", "Phew... don't do that again!",
                                         "That was... fun?"]))
                 self.set_state("sit", 3)
+
+        # flyers take off when they move or get excited, and land to rest
+        if self.animal in FLYERS:
+            flying = self.moving or s in ("chase", "come", "held", "dance", "spin", "jump")
+            self.fly += ((1.0 if flying else 0.0) - self.fly) * min(1.0, dt * 4)
+        if self.animal == "dragon":
+            if s == "sleep" and random.random() < dt * 0.5:
+                self.breathe("smoke")
+            elif s in ("idle", "happy") and random.random() < dt * 0.08:
+                self.breathe("flame", 4)
+
+        # swimmers: the koi blows bubbles, whales spout water from their blowhole
+        if self.animal in SWIMMERS and s not in ("held", "eat"):
+            blow = SWIMMERS[self.animal]["blow"]
+            if blow is None and random.random() < dt * (0.15 if s == "sleep" else 0.5):
+                hx, hy = self.head_screen()
+                self.spawn("bubble", hx - self.x + 16 * self.dir, hy - self.y + 4)
+                self.particles[-1].update(vx=random.uniform(-4, 4),
+                                          vy=random.uniform(-38, -24),
+                                          size=random.uniform(2.5, 4.5))
+            elif blow and random.random() < dt * (0.05 if s == "sleep" else
+                                                  0.6 if s in ("happy", "dance") else 0.12):
+                self.spout()
 
         # say hi to other pets nearby
         if self.app and s in ("walk", "idle", "sit"):
@@ -574,7 +1041,12 @@ class Pet:
             return "dizzy"
         if self.state == "sleep" or self.blink > 0:
             return "closed"
-        if self.state in ("happy", "dance", "spin", "eat"):
+        if self.state in ("happy", "dance", "spin", "eat", "fire"):
+            return "happy"
+        if self.state in ("boo", "flip", "ink") or (self.state == "peek"
+                                                     and self.state_t < 1.4):
+            return "surprised"
+        if self.state == "colors":
             return "happy"
         if self.state == "held":
             return "surprised"
@@ -583,13 +1055,18 @@ class Pet:
     def draw_pet(self, ctx, cx, gy):
         a = ANIMALS[self.animal]
         # shadow
-        sh = max(0.4, 1 - self.jump_y / 110)
-        ellipse(ctx, cx, gy + 1, 36 * sh, 5 * sh)
-        fill(ctx, (0, 0, 0), 0.16 if self.state != "held" else 0.07)
+        lift = self.jump_y + (self.hover if self.animal in FLYERS else 0)
+        sh = max(0.4, 1 - lift / 110)
+        sw = {"koi": 50, "goldfish": 40, "orca": 46, "bluewhale": 58, "ghost": 26,
+              "parrot": 24, "dragon": 44, "snail": 36, "turtle": 46, "shrimp": 40,
+              "octopus": 30}.get(self.animal, 36)
+        ellipse(ctx, cx, gy + 1, sw * sh, 5 * sh)
+        fill(ctx, (0, 0, 0), (0.16 if self.state != "held" else 0.07)
+             * (self.ghost_alpha() if self.animal == "ghost" else 1))
 
         ctx.save()
         ctx.translate(cx, gy - self.jump_y)
-        if self.rot and self.animal == "crab" and self.state in ("dizzy", "held"):
+        if self.rot and self.animal in PIXEL_PETS and self.state in ("dizzy", "held"):
             ctx.translate(round(self.rot * 45), 0)     # pixel art: sway, don't tilt
         elif self.rot:
             ctx.translate(0, -32)
@@ -597,6 +1074,20 @@ class Pet:
             ctx.translate(0, 32)
         ctx.save()
         ctx.scale(self.dir, 1)
+        if self.animal in SWIMMERS or self.animal == "ghost":
+            (self.draw_ghost if self.animal == "ghost" else self.draw_swimmer)(ctx)
+            ctx.restore()
+            ctx.restore()
+            return
+        if self.animal in FLYERS or self.animal in GROUND_SPRITES:
+            if self.state == "eat":
+                self.draw_bowl(ctx, {"parrot": 46, "dragon": 70, "snail": 62, "turtle": 72,
+                                     "octopus": 50}[self.animal])
+            {"snail": self.draw_snail, "turtle": self.draw_turtle,
+             "octopus": self.draw_octopus}.get(self.animal, self.draw_flyer)(ctx)
+            ctx.restore()
+            ctx.restore()
+            return
         if self.animal == "crab":
             if self.state == "eat":
                 self.draw_bowl(ctx, 66)
@@ -689,6 +1180,436 @@ class Pet:
             px(11, 6, 1, 1, PINK)
         if self.state == "eat" and math.sin(self.t * 14) > 0:
             px(7, 6, 2, 1, eye)
+        ctx.restore()
+
+    def draw_swimmer(self, ctx):
+        """Pixel-art koi / orca / blue whale: floats above the ground and wiggles its tail
+        as it swims. Called with the context already mirrored so it faces self.dir."""
+        spec = SWIMMERS[self.animal]
+        sprite, colors = spec["sprite"], spec["colors"]
+        P = SWIM_P
+        pose, expr = self.pose(), self.expression()
+        rows, cols = len(sprite), len(sprite[0])
+        # hover: swims above the ground, rests on it while asleep
+        if pose == "lie":
+            hover = 1
+        else:
+            hover = (14 if pose == "stand" else 7) + round(math.sin(self.t * 2.2) * 3)
+        left, top = -cols * P // 2, -hover - rows * P
+
+        # body wave: the tail end swings up and down, the head stays put
+        fast = self.state in ("held", "chase", "dance", "happy", "spin", "come", "flip")
+        if self.moving or fast:
+            phase, amp = (self.walk_phase * 0.6 if self.moving else self.t * 14), 1.4
+        elif pose == "lie":
+            phase, amp = self.t * 1.5, 0.4
+        else:
+            phase, amp = self.t * 4, 0.8
+        flap = math.sin(self.t * (12 if fast or self.moving else 5)) > 0
+
+        ctx.save()
+        ctx.set_antialias(cairo.ANTIALIAS_NONE)
+
+        swing = math.sin(phase)
+
+        def wave(c):     # tail moves as one piece, the back of the body half as much
+            weight = 1.0 if c <= 4 else 0.5 if c <= 8 else 0.0
+            return round(swing * amp * weight)
+
+        def px(c, r, color, w=1, h=1):
+            ctx.rectangle(left + c * P, top + (r + wave(c)) * P, w * P, h * P)
+            ctx.set_source_rgb(*color)
+            ctx.fill()
+
+        eye = spec["eye_color"]
+        for r, row in enumerate(sprite):
+            for c, ch in enumerate(row):
+                if ch == ".":
+                    continue
+                color = colors[ch]
+                if r == rows - 1 and c > cols * 0.6 and flap and pose != "lie":
+                    px(c, r - 1, shade(color, 0.92))      # front fin paddles
+                    continue
+                if ch == "m" and self.state == "eat" and math.sin(self.t * 14) > 0:
+                    color = eye                           # mouth opens: nom
+                px(c, r, color)
+
+        ec, er = spec["eye"]
+        lx = self.look[0] * self.dir            # mirrored: + means "towards the nose"
+        ly = -1 if self.look[1] < -0.6 else 0
+        if expr == "dizzy":
+            if int(self.t * 6) % 2 == 0:
+                for dc, dr in ((-1, -1), (1, -1), (0, 0), (-1, 1), (1, 1)):
+                    px(ec + dc, er + dr, eye)
+            else:
+                for dc, dr in ((0, -1), (-1, 0), (0, 0), (1, 0), (0, 1)):
+                    px(ec + dc, er + dr, eye)
+        elif expr == "closed":
+            px(ec, er, eye, 2)
+        elif expr == "happy":
+            px(ec - 1, er, eye)
+            px(ec, er - 1, eye)
+            px(ec + 1, er, eye)
+        elif expr == "surprised":
+            px(ec, er - 1, eye, 2, 2)
+        else:
+            px(ec + (1 if lx > 0.3 else 0), er + ly, eye)
+        if expr == "happy" or self.happy > 85:
+            px(ec - 1, er + 2, PINK)
+        ctx.restore()
+
+    def pixel_eye(self, px, ec, er, eye, expr):
+        """Shared pixel-art eye: follows the mouse, blinks, ^ when happy, X when dizzy."""
+        if expr == "dizzy":
+            if int(self.t * 6) % 2 == 0:
+                for dc, dr in ((-1, -1), (1, -1), (0, 0), (-1, 1), (1, 1)):
+                    px(ec + dc, er + dr, eye)
+            else:
+                for dc, dr in ((0, -1), (-1, 0), (0, 0), (1, 0), (0, 1)):
+                    px(ec + dc, er + dr, eye)
+        elif expr == "closed":
+            px(ec, er, eye, 2)
+        elif expr == "happy":
+            px(ec - 1, er, eye)
+            px(ec, er - 1, eye)
+            px(ec + 1, er, eye)
+        elif expr == "surprised":
+            px(ec, er - 1, eye, 2, 2)
+        else:
+            lx = self.look[0] * self.dir
+            ly = -1 if self.look[1] < -0.6 else 0
+            px(ec + (1 if lx > 0.3 else 0), er + ly, eye)
+
+    def draw_flyer(self, ctx):
+        """Pixel parrot / dragon. Perched: wings folded. Flying: hovers and flaps.
+        Called with the context already mirrored so it faces self.dir."""
+        spec = FLYERS[self.animal]
+        sprite, colors, P = spec["sprite"], spec["colors"], spec["P"]
+        expr = self.expression()
+        rows, cols = len(sprite), len(sprite[0])
+        bob = round(math.sin(self.t * 6) * 3) if self.fly > 0.3 else 0
+        self.hover = round(self.fly * spec["height"]) + bob
+        left, top = -cols * P // 2, -self.hover - rows * P
+        self.sprite_top = GROUND - self.jump_y + top - 3 * P
+
+        ctx.save()
+        ctx.set_antialias(cairo.ANTIALIAS_NONE)
+
+        def px(c, r, color, w=1, h=1):
+            ctx.rectangle(left + c * P, top + r * P, w * P, h * P)
+            ctx.set_source_rgb(*color)
+            ctx.fill()
+
+        def grid(g, dc=0, dr=0):
+            for r, row in enumerate(g):
+                for c, ch in enumerate(row):
+                    if ch != ".":
+                        px(c + dc, r + dr, colors[ch])
+
+        # wings behind the body: flapping when flying, folded when perched
+        if self.fly > 0.3:
+            fast = 18 if self.state == "held" else 13
+            dc, dr, g = spec["up"] if math.sin(self.t * fast) > 0 else spec["down"]
+            grid(g, dc, dr)
+        flying = self.fly > 0.5
+        for r, row in enumerate(sprite):
+            for c, ch in enumerate(row):
+                if ch == "." or (flying and ch == spec["feet"] and r >= rows - 3):
+                    continue                     # tuck the feet in while flying
+                px(c, r, colors[ch])
+        if spec["fold"] and self.fly <= 0.3:
+            dc, dr, g = spec["fold"]
+            grid(g, dc, dr)
+
+        mc, mr = spec["mouth"]
+        if (self.state == "eat" and math.sin(self.t * 14) > 0) or self.state == "fire":
+            px(mc, mr, colors[spec["mouth_open"]], 2)     # mouth open
+        ec, er = spec["eye"]
+        self.pixel_eye(px, ec, er, (0.08, 0.06, 0.1), expr)
+        if expr == "happy" or self.happy > 85:
+            px(ec - 1, er + 2, PINK)
+        ctx.restore()
+
+    def draw_snail(self, ctx):
+        """Pixel snail: eye stalks that look around, inches forward, and hides in its
+        shell to sleep. Called with the context already mirrored."""
+        P = 5
+        expr = self.expression()
+        rows, cols = len(SNAIL_SPRITE), len(SNAIL_SPRITE[0])
+        hiding = self.state == "sleep"
+        self.hover = 0
+        left, top = -cols * P // 2, -rows * P
+        self.sprite_top = GROUND - self.jump_y + top
+        # inching along: the head stretches forward a pixel, then the shell catches up
+        stretch = 1 if self.moving and math.sin(self.walk_phase * 0.8) > 0 else 0
+        body = SNAIL_COLORS["s"]
+        eye = (0.1, 0.08, 0.1)
+
+        ctx.save()
+        ctx.set_antialias(cairo.ANTIALIAS_NONE)
+
+        def px(c, r, color, w=1, h=1):
+            ctx.rectangle(left + (c + (stretch if c >= 11 else 0)) * P, top + r * P,
+                          w * P, h * P)
+            ctx.set_source_rgb(*color)
+            ctx.fill()
+
+        for r, row in enumerate(SNAIL_SPRITE):
+            for c, ch in enumerate(row):
+                if ch == ".":
+                    continue
+                if hiding and ch == "s":
+                    continue                   # tucked away inside the shell
+                # while hiding, the shell settles down onto the ground
+                px(c, r + (1 if hiding else 0), SNAIL_COLORS[ch])
+        if hiding:
+            ctx.restore()
+            return
+
+        # eye stalks: from the head up to the eyes, which look where the mouse is
+        lx = self.look[0] * self.dir
+        look = 1 if lx > 0.4 else -1 if lx < -0.4 else 0
+        tall = 1 if expr == "surprised" else 0
+        for i, (base, tip) in enumerate(((12, 11), (14, 15))):
+            tip += look
+            if expr == "happy":
+                tip += round(math.sin(self.t * 9 + i * math.pi))
+            elif expr == "dizzy":
+                tip += round(math.sin(self.t * 6 + i * math.pi) * 1.6)
+            tip_r = -tall
+            px(base, 3, body)
+            px((base + tip) // 2 if abs(tip - base) > 1 else base, 2, body)
+            px(tip, 1 - tall, body)
+            if tall:
+                px(tip, 0, body)
+            if expr == "closed":
+                px(tip, tip_r, shade(body, 0.75))
+            elif expr == "dizzy":
+                px(tip, tip_r, eye)
+            elif expr == "surprised":
+                px(tip, tip_r - 1, eye, 1, 2)
+            else:
+                px(tip, tip_r, eye)
+        # face
+        if self.state == "eat" and math.sin(self.t * 14) > 0:
+            px(14, 7, eye, 1, 2)
+        elif expr != "closed":
+            px(14, 7, eye)
+        if expr == "happy" or self.happy > 85:
+            px(13, 6, PINK)
+        ctx.restore()
+
+    def draw_turtle(self, ctx):
+        """Pixel turtle: plods along on four little legs, hides in its shell to sleep
+        (and for its peekaboo trick). Called with the context already mirrored."""
+        P = 5
+        expr = self.expression()
+        rows, cols = len(TURTLE_SPRITE), len(TURTLE_SPRITE[0])
+        hiding = self.state == "sleep" or (self.state == "peek" and self.state_t < 1.4)
+        self.hover = 0
+        left, top = -cols * P // 2, -rows * P
+        self.sprite_top = GROUND - self.jump_y + top
+        step = math.sin(self.walk_phase * 0.9) > 0 if self.moving else None
+        lifted = {(3, 4, 13, 14): step is True, (5, 6, 11, 12): step is False}
+
+        ctx.save()
+        ctx.set_antialias(cairo.ANTIALIAS_NONE)
+
+        def px(c, r, color, w=1, h=1):
+            ctx.rectangle(left + c * P, top + r * P, w * P, h * P)
+            ctx.set_source_rgb(*color)
+            ctx.fill()
+
+        for r, row in enumerate(TURTLE_SPRITE):
+            for c, ch in enumerate(row):
+                if ch == ".":
+                    continue
+                if hiding:
+                    if ch in "hLt":
+                        continue                       # tucked inside the shell
+                    px(c, r + 2, TURTLE_COLORS[ch])    # shell rests on the ground
+                    continue
+                if ch == "L" and r == rows - 1 and any(c in k and v for k, v in lifted.items()):
+                    continue                           # this leg is mid-step
+                px(c, r, TURTLE_COLORS[ch])
+        if not hiding:
+            ec, er = 19, 3
+            self.pixel_eye(px, ec, er, (0.1, 0.08, 0.1), expr)
+            if self.state == "eat" and math.sin(self.t * 14) > 0:
+                px(20, 5, (0.1, 0.08, 0.1))
+            if expr == "happy" or self.happy > 85:
+                px(18, 4, PINK)
+        ctx.restore()
+
+    def draw_octopus(self, ctx):
+        """Pixel octopus: floats and bobs, tentacles wiggle, changes colour for its
+        'colors' trick. Called with the context already mirrored."""
+        import colorsys
+        P = 5
+        expr = self.expression()
+        head_rows, cols = len(OCTOPUS_HEAD), len(OCTOPUS_HEAD[0])
+        rows = head_rows + OCTOPUS_LEN
+        bob = math.sin(self.t * (3.4 if self.moving else 2.0))
+        self.hover = (2 if self.state == "sleep" else 12) + round(bob * 3)
+        left, top = -cols * P // 2, -self.hover - rows * P
+        self.sprite_top = GROUND - self.jump_y + top
+
+        body, light = ANIMALS["octopus"]["body"], ANIMALS["octopus"]["belly"]
+        if self.state == "colors":     # cycle through the rainbow, then back to pink
+            fade = math.sin(math.pi * min(1.0, self.state_t / self.state_dur))
+            hshift = self.state_t * 0.8 * fade
+
+            def hue(c):
+                h, l, s_ = colorsys.rgb_to_hls(*c)
+                return colorsys.hls_to_rgb((h + hshift) % 1.0, l, s_)
+            body, light = hue(body), hue(light)
+        dark = shade(body, 0.82)
+        eye = (0.12, 0.07, 0.12)
+
+        ctx.save()
+        ctx.set_antialias(cairo.ANTIALIAS_NONE)
+
+        def px(c, r, color, w=1, h=1):
+            ctx.rectangle(left + c * P, top + r * P, w * P, h * P)
+            ctx.set_source_rgb(*color)
+            ctx.fill()
+
+        # tentacles: each one ripples sideways, tips curl outwards
+        fast = self.moving or self.state in ("held", "dance", "happy", "chase", "colors")
+        speed = 10 if fast else 3 if self.state != "sleep" else 1.2
+        for k, base in enumerate(OCTOPUS_TENTACLES):
+            off = 0
+            for i in range(OCTOPUS_LEN):
+                r = head_rows + i
+                off = round(math.sin(self.t * speed + k * 1.3 + i * 0.9) * i / 3)
+                px(base + off, r, body if i < OCTOPUS_LEN - 1 else dark, 2)
+                if i in (1, 3):
+                    px(base + off + (1 if k < 2 else 0), r, light)      # suckers
+            curl = -1 if k < 2 else 2
+            px(base + off + curl, head_rows + OCTOPUS_LEN - 1, dark)
+        for r, row in enumerate(OCTOPUS_HEAD):
+            for c, ch in enumerate(row):
+                if ch != ".":
+                    px(c, r, light if ch == "P" else body)
+
+        # face: big eyes that follow the mouse
+        lx = self.look[0] * self.dir
+        ex = 1 if lx > 0.4 else -1 if lx < -0.4 else 0
+        ey = -1 if self.look[1] < -0.6 else 0
+        for c in (4, 10):
+            if expr == "dizzy":
+                c += -1 if c == 4 else 1
+                pts = (((-1, -1), (1, -1), (0, 0), (-1, 1), (1, 1)) if int(self.t * 6) % 2 == 0
+                       else ((0, -1), (-1, 0), (0, 0), (1, 0), (0, 1)))
+                for dc, dr in pts:
+                    px(c + dc, 6 + dr, eye)
+            elif expr == "closed":
+                px(c, 6, eye, 2)
+            elif expr == "happy":
+                px(c - 1, 6, eye)
+                px(c, 5, eye, 2)
+                px(c + 2, 6, eye)
+            elif expr == "surprised":
+                px(c, 4, eye, 2, 3)
+            else:
+                px(c + ex, 5 + ey, eye, 2, 2)
+        if expr == "happy" or self.happy > 70 or self.state == "sleep":
+            px(2, 7, PINK, 2)
+            px(12, 7, PINK, 2)
+        if expr == "surprised" or (self.state == "eat" and math.sin(self.t * 14) > 0):
+            px(7, 7, eye, 2, 2)                 # little "o" mouth
+        elif expr != "closed":
+            px(7, 8, eye, 2)
+        ctx.restore()
+
+    def ghost_alpha(self):
+        if self.state == "boo":
+            p = min(1.0, self.state_t / self.state_dur)
+            return 0.05 + 0.87 * abs(math.cos(math.pi * p))    # fade out, pop back in
+        return 0.6 if self.state == "sleep" else 0.92
+
+    def draw_ghost(self, ctx):
+        """Pixel-art ghost: floats and bobs, wispy tail, a little see-through.
+        Called with the context already mirrored so it faces self.dir."""
+        P = 4
+        pose, expr = self.pose(), self.expression()
+        rows, cols = len(GHOST_SPRITE), len(GHOST_SPRITE[0])
+        bob = math.sin(self.t * (3.2 if self.moving else 2.0))
+        hover = (5 if pose == "lie" else 9 if pose == "sit" else 14) + round(bob * 4)
+        left, top = -cols * P // 2, -hover - rows * P
+        fast = self.moving or self.state in ("held", "chase", "dance", "happy", "spin")
+
+        def sway(r):    # the tail ripples sideways, the head stays still
+            if r < 11:
+                return 0
+            return round(math.sin(self.t * (9 if fast else 3.5) - r * 0.8) * (r - 10) / 4)
+
+        cells = {(c + sway(r), r): ch for r, row in enumerate(GHOST_SPRITE)
+                 for c, ch in enumerate(row) if ch != "."}
+
+        ctx.save()
+        ctx.set_antialias(cairo.ANTIALIAS_NONE)
+        ctx.push_group()
+
+        def px(c, r, color, w=1, h=1):
+            ctx.rectangle(left + c * P, top + r * P, w * P, h * P)
+            ctx.set_source_rgb(*color)
+            ctx.fill()
+
+        # arms: up and waving when excited, a gentle flutter otherwise
+        if self.state in ("held", "dance", "happy", "chase", "boo"):
+            arm_r = [5 if math.sin(self.t * 10 + i * math.pi) > 0 else 6 for i in (0, 1)]
+        elif pose == "lie":
+            arm_r = [9, 9]
+        else:
+            arm_r = [8 - (math.sin(self.t * 2 + i) > 0.8) for i in (0, 1)]
+        arms = [(-1, arm_r[0]), (cols, arm_r[1])]
+
+        # outline first (every empty neighbour of the body), then the body on top
+        body = set(cells) | set(arms)
+        for (c, r) in body:
+            for dc, dr in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if (c + dc, r + dr) not in body:
+                    px(c + dc, r + dr, GHOST_LINE)
+        for (c, r), ch in cells.items():
+            px(c, r, GHOST_COLORS[ch])
+        for (c, r) in arms:
+            px(c, r, GHOST_COLORS["w"])
+
+        # face (sits a little towards the way it's facing)
+        eye = (0.16, 0.12, 0.22)
+        lx = self.look[0] * self.dir
+        ex = 1 if lx > 0.3 else -1 if lx < -0.5 else 0
+        ey = -1 if self.look[1] < -0.6 else 1 if self.look[1] > 0.6 else 0
+        for c in (5, 9):
+            if expr == "dizzy":
+                c += -1 if c == 5 else 1          # spread out so the X eyes don't touch
+                if int(self.t * 6) % 2 == 0:
+                    for dc, dr in ((-1, 4), (1, 4), (0, 5), (-1, 6), (1, 6)):
+                        px(c + dc, dr, eye)
+                else:
+                    for dc, dr in ((0, 4), (-1, 5), (0, 5), (1, 5), (0, 6)):
+                        px(c + dc, dr, eye)
+            elif expr == "closed":
+                px(c - 1, 6, eye, 2)
+            elif expr == "happy":
+                px(c - 1, 6, eye)
+                px(c, 5, eye)
+                px(c + 1, 6, eye)
+            elif expr == "surprised":
+                px(c - 1, 4, eye, 2, 3)
+            else:
+                px(c + ex, 5 + ey, eye, 1, 2)
+        if expr == "happy" or self.happy > 70 or self.state == "sleep":
+            px(2, 8, PINK, 2)
+            px(10, 8, PINK, 2)
+        if expr == "surprised" or self.state == "eat" and math.sin(self.t * 14) > 0:
+            px(7, 8, eye, 1, 2)                   # little "o" mouth
+        elif expr != "closed":
+            px(7, 8, eye)
+
+        ctx.pop_group_to_source()
+        ctx.paint_with_alpha(self.ghost_alpha())
         ctx.restore()
 
     def draw_tail(self, ctx, a, x, y, pose):
@@ -933,6 +1854,15 @@ class Pet:
         """Little stars circling above the head."""
         if self.animal == "crab":
             cx, cy = W / 2, GROUND - 66 - self.jump_y
+        elif self.animal in SWIMMERS:
+            ex, _ = swimmer_point(self.animal, *SWIMMERS[self.animal]["eye"])
+            cx = W / 2 + (ex - 10) * self.dir
+            cy = GROUND - 30 - len(SWIMMERS[self.animal]["sprite"]) * SWIM_P - self.jump_y
+        elif self.animal == "ghost":
+            cx, cy = W / 2, GROUND - 98 - self.jump_y
+        elif self.animal in FLYERS or self.animal in GROUND_SPRITES:
+            cx, cy = self.head_screen()
+            cx, cy = cx - self.x, cy - self.y - 22
         else:
             cx, cy = W / 2 + 31 * self.dir, GROUND - 82 - self.jump_y
         for k in range(3):
@@ -969,6 +1899,43 @@ class Pet:
                 ctx.close_path()
                 ctx.set_source_rgba(1.0, 0.82, 0.2, alpha)
                 ctx.fill()
+            elif kind == "bubble":
+                ctx.new_sub_path()
+                ctx.arc(x, y, s, 0, 2 * math.pi)
+                ctx.set_source_rgba(0.75, 0.9, 1.0, alpha * 0.35)
+                ctx.fill_preserve()
+                ctx.set_source_rgba(0.35, 0.6, 0.85, alpha)
+                ctx.set_line_width(1.3)
+                ctx.stroke()
+                ctx.rectangle(x - s * 0.5, y - s * 0.5, 1.5, 1.5)   # shine
+                ctx.set_source_rgba(1, 1, 1, alpha)
+                ctx.fill()
+            elif kind == "ink":
+                grow = 1 + (1 - q["life"] / q["max"]) * 1.2
+                ctx.rectangle(round(x - s * grow / 2), round(y - s * grow / 2),
+                              round(s * grow), round(s * grow))
+                ctx.set_source_rgba(0.22, 0.14, 0.32, alpha * 0.75)
+                ctx.fill()
+            elif kind == "flame":
+                age = 1 - q["life"] / q["max"]              # yellow -> orange -> red
+                col = (1.0, 0.9 - 0.6 * age, 0.3 - 0.3 * age)
+                ctx.rectangle(round(x - s / 2), round(y - s / 2), round(s), round(s))
+                ctx.set_source_rgba(*col, alpha)
+                ctx.fill()
+            elif kind == "smoke":
+                grow = 1 + (1 - q["life"] / q["max"]) * 1.5
+                ctx.rectangle(round(x - s * grow / 2), round(y - s * grow / 2),
+                              round(s * grow), round(s * grow))
+                ctx.set_source_rgba(0.6, 0.6, 0.66, alpha * 0.6)
+                ctx.fill()
+            elif kind == "drop":
+                ctx.rectangle(round(x), round(y), round(s), round(s))
+                ctx.set_source_rgba(0.45, 0.72, 0.98, alpha)
+                ctx.fill()
+            elif kind == "flake":
+                ctx.rectangle(round(x), round(y), 4, 4)
+                ctx.set_source_rgba(0.85, 0.55, 0.2, alpha)
+                ctx.fill()
             elif kind == "crumb":
                 ellipse(ctx, x, y, 2, 2)
                 ctx.set_source_rgba(0.62, 0.36, 0.18, alpha)
@@ -994,6 +1961,8 @@ class Pet:
         bw, bh = ext.width + 20, 26
         hx = W / 2 + 25 * self.dir
         top = GROUND - (128 if self.pose() == "sit" else 118) - self.jump_y
+        if self.sprite_top is not None and self.animal in PIXEL_PETS:
+            top = min(top, self.sprite_top - 34)
         top = max(2, top)
         bx = min(max(hx - bw / 2, 2), W - bw - 2)
         r = 10
@@ -1424,6 +2393,11 @@ if IS_WIN:
             self.app = app
             self.root = tk.Tk()
             self.root.withdraw()
+            try:   # icon for any window/dialog Tk shows (Tk 8.6 reads PNG natively)
+                self._icon = tk.PhotoImage(file=os.path.join(APP_DIR, "icon.png"))
+                self.root.iconphoto(True, self._icon)
+            except Exception:
+                pass
             self.vars = []
             self._open = False
             self.root.after(33, self._frame)
@@ -1476,31 +2450,75 @@ if IS_WIN:
                 menu.grab_release()
                 self._open = False
 
-    def write_ico(png_path, ico_path):
-        data = open(png_path, "rb").read()
-        header = struct.pack("<HHH", 0, 1, 1)
-        entry = struct.pack("<BBBBHHII", 0, 0, 0, 0, 1, 32, len(data), 6 + 16)
+    def write_ico(ico_path, sizes=(16, 24, 32, 48, 64, 128, 256)):
+        """A multi-size .ico (PNG-compressed entries) so Explorer shows a crisp icon at
+        every size, from the taskbar/Start menu up to large desktop icons."""
+        import io
+        images = []
+        for size in sizes:
+            buf = io.BytesIO()
+            render_icon(size).write_to_png(buf)
+            images.append((size, buf.getvalue()))
+        header = struct.pack("<HHH", 0, 1, len(images))
+        offset = 6 + 16 * len(images)
+        entries, blobs = b"", b""
+        for size, data in images:
+            dim = 0 if size >= 256 else size      # 0 means 256 in the ICO format
+            entries += struct.pack("<BBBBHHII", dim, dim, 0, 0, 1, 32, len(data), offset)
+            blobs += data
+            offset += len(data)
         with open(ico_path, "wb") as f:
-            f.write(header + entry + data)
+            f.write(header + entries + blobs)
 
-    def install_windows():
-        png = os.path.join(APP_DIR, "icon.png")
-        make_icon(png)
-        write_ico(png, os.path.join(APP_DIR, "icon.ico"))
+    def ensure_icons():
+        png, ico = os.path.join(APP_DIR, "icon.png"), os.path.join(APP_DIR, "icon.ico")
+        if not os.path.exists(png):
+            make_icon(png)
+        if not os.path.exists(ico):
+            write_ico(ico)
+
+    INSTALLED_MARK = os.path.join(APP_DIR, ".installed")
+
+    def install_windows(quiet=False):
+        for f in ("icon.png", "icon.ico"):     # always re-render, in case the art changed
+            try:
+                os.remove(os.path.join(APP_DIR, f))
+            except OSError:
+                pass
+        ensure_icons()
         make_shortcut("Desktop")
         make_shortcut("Programs")
-        print("Installed! Double-click 'Desktop Pet' on your desktop or find it in the Start menu.")
+        with open(INSTALLED_MARK, "w") as f:
+            f.write(SCRIPT + "\n")
+        if not quiet:
+            print("Installed! Double-click 'Desktop Pet' on your desktop or find it in the Start menu.")
+
+    def first_run_setup():
+        """Running `python desktop_pet.py` for the first time gives you the same desktop +
+        Start menu icon that install.sh gives on Linux. Only done once, so deleting the
+        shortcut later keeps it deleted (run with --install to bring it back)."""
+        try:
+            ensure_icons()
+            if not os.path.exists(INSTALLED_MARK):
+                install_windows(quiet=True)
+        except Exception as e:     # never stop the pet from starting over a shortcut
+            print(f"Desktop Pet: couldn't create shortcuts ({e})", file=sys.stderr)
 
 
 # --------------------------------------------------------------------------- entry point
-def make_icon(path):
+def render_icon(size=256):
     pet = Pet(None, "crab", headless=True)
     pet.state, pet.dir, pet.look, pet.t = "idle", 1, (0.0, 0.0), 0.0
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 256, 256)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, size, size)
     ctx = cairo.Context(surf)
-    ctx.scale(2.35, 2.35)  # 256px icon
+    ctx.scale(2.35 * size / 256, 2.35 * size / 256)
     pet.draw_pet(ctx, 54, 84)
-    surf.write_to_png(path)
+    surf.flush()
+    return surf
+
+
+def make_icon(path):
+    render_icon(256).write_to_png(path)
 
 
 def main():
@@ -1518,6 +2536,8 @@ def main():
     if IS_WIN and args.install:
         install_windows()
         return
+    if IS_WIN:
+        first_run_setup()
     app = App()
     for _ in range(max(1, args.count)):
         app.add_pet(args.animal)

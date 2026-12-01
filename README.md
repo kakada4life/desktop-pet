@@ -8,7 +8,7 @@
 
 ## Features
 
-- 🦀 **5 animals** — Pixel Crab (default), Cat, Dog, Bunny, Fox
+- 🦀 **16 animals** — Pixel Crab (default), Pixel Koi and Pixel Goldfish 🐟 (float, swim and blow bubbles), Pixel Shrimp 🦐 (does a backwards tail-flip), Pixel Turtle 🐢 (plods along; peekaboo from its shell), Pixel Octopus 🐙 (wiggly tentacles, squirts ink and changes colour), Pixel Orca and Pixel Blue Whale 🐋 (swim and spout water), Pixel Parrot 🦜 (flies, and repeats what the other pets say), Pixel Dragon 🐉 (flies and breathes fire), Pixel Snail 🐌 (very slow; hides in its shell to sleep), Pixel Ghost 👻 (see-through, does a fade-away *BOO!*), Cat, Dog, Bunny, Fox
 - 👀 **Eyes follow your mouse**, and it turns to face you
 - 🚶 **Roams on its own** — walks, sits, naps (with floating *z*s), chats in speech bubbles
 - 🖱️ **Left-click** → a trick: jump, spin, dance, hearts
@@ -47,15 +47,24 @@ Works on X11 and Wayland (it runs through XWayland so it can move its window fre
 
 It installs `pycairo`, adds a **Desktop Pet** shortcut to your desktop and Start menu, and starts the pet.
 
+Already have `pycairo`? Just run `python desktop_pet.py`. The first run adds the same crab-icon shortcuts. Run `python desktop_pet.py --install` to add them again.
+
 ## Run from a terminal
 
 ```bash
 python3 desktop_pet.py                      # one pixel crab
 python3 desktop_pet.py --animal random      # a random animal
 python3 desktop_pet.py --animal fox --count 3
+python3 desktop_pet.py --animal koi         # a pixel koi fish
+python3 desktop_pet.py --animal ghost       # a cute pixel ghost
+python3 desktop_pet.py --animal orca        # a killer whale
+python3 desktop_pet.py --animal bluewhale   # a blue whale
+python3 desktop_pet.py --animal dragon      # a baby dragon
+python3 desktop_pet.py --animal octopus     # a wiggly octopus
+python3 desktop_pet.py --animal parrot --count 2
 ```
 
-Animals: `crab`, `cat`, `dog`, `bunny`, `fox`, `random`.
+Animals: `crab`, `koi`, `goldfish`, `shrimp`, `turtle`, `octopus`, `orca`, `bluewhale`, `parrot`, `dragon`, `snail`, `ghost`, `cat`, `dog`, `bunny`, `fox`, `random`.
 
 ## Tweaking
 
